@@ -20,12 +20,6 @@
   /** @type {HTMLDivElement | undefined} */
   let scrollContainer;
   
-  /** @type {boolean} */
-  let isExpanded = false;
-  
-  /** @type {number | null} */
-  let expandTimeout = null;
-  
   /** @type {number | null} */
   let scrollTimeout = null;
   
@@ -61,7 +55,6 @@
       scrollContainer.removeEventListener('scroll', handleScroll);
     }
     
-    if (expandTimeout) clearTimeout(expandTimeout);
     if (scrollTimeout) clearTimeout(scrollTimeout);
     if (arrowInterval) clearInterval(arrowInterval);
   });
@@ -147,23 +140,13 @@
       left: scrollLeft,
       behavior: smooth ? 'smooth' : 'auto'
     });
-  }
-  
-  /**
-   * Handle expand on hover/touch
-   */
-  function handleExpand() {
-    if (expandTimeout) clearTimeout(expandTimeout);
-    isExpanded = true;
-  }
-  
-  /**
-   * Handle collapse when leaving
-   */
-  function handleCollapse() {
-    expandTimeout = setTimeout(() => {
-      isExpanded = false;
-    }, 200);
+    
+    // After scrolling, detect the centered item to update value
+    // Use a longer timeout for smooth scroll, shorter for instant
+    const delay = smooth ? 400 : 50;
+    setTimeout(() => {
+      detectCenteredItem();
+    }, delay);
   }
   
   /**
@@ -245,9 +228,6 @@
   
   <div 
     class="wheel-container"
-    class:expanded={isExpanded}
-    on:mouseenter={handleExpand}
-    on:mouseleave={handleCollapse}
     on:keydown={handleKeydown}
     tabindex="0"
     role="listbox"
@@ -363,7 +343,7 @@
     color: #4a5568;
     scroll-snap-align: center;
     transition: all 0.2s ease;
-    opacity: 0;
+    opacity: 1;
     transform: scale(0.9);
     pointer-events: none;
   }
@@ -372,12 +352,6 @@
     opacity: 1;
     transform: scale(1.2);
     color: #2c5282;
-    pointer-events: auto;
-  }
-  
-  .wheel-container.expanded .wheel-item.adjacent {
-    opacity: 0.4;
-    transform: scale(1);
     pointer-events: auto;
   }
   
