@@ -80,27 +80,12 @@
 </script>
 
 <div class="chart-wrapper">
-  <h3 class="chart-title">Compound growth chart</h3>
   <div bind:this={chartContainer} class="chart-container"></div>
 </div>
 
 <style>
-  .chart-wrapper {
-    width: 100%;
-    margin: 2rem 0;
-  }
-  
-  .chart-title {
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-    text-align: center;
-    color: #2d3748;
-  }
-  
   .chart-container {
     width: 100%;
-    height: 400px;
-    min-height: 300px;
+    min-height: 400px;
   }
 </style>

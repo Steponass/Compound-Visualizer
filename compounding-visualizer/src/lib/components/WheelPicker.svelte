@@ -289,15 +289,11 @@
 
 <style>
   .wheel-wrapper {
-    margin-bottom: 1.5rem;
-  }
-  
-  .wheel-label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-    font-size: 0.95rem;
-    color: #2d3748;
+    margin-block: var(--space-12-16px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-8-12px);
   }
   
   .wheel-container {
@@ -311,8 +307,14 @@
     border-radius: 8px;
     transition: all 0.2s ease;
     touch-action: pan-x; /* Only allow horizontal panning */
+    user-select: none;
+    max-width: 300px;
   }
   
+  label {
+    font-size: var(--fontsize-h6);
+  }
+
   .wheel-scroll {
     flex: 1;
     display: flex;
@@ -337,22 +339,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
-    font-size: 1.1rem;
     font-weight: 600;
+    font-size: var(--fontsize-h6);
     color: #4a5568;
     scroll-snap-align: center;
     transition: all 0.2s ease;
-    opacity: 1;
-    transform: scale(0.9);
     pointer-events: none;
-  }
-  
-  .wheel-item.selected {
-    opacity: 1;
-    transform: scale(1.2);
-    color: #2c5282;
-    pointer-events: auto;
   }
   
   .arrow-button {
@@ -365,28 +357,9 @@
     padding: 0;
     background: #f7fafc;
     border: 1px solid #e2e8f0;
-    border-radius: 6px;
     color: #4a5568;
     cursor: pointer;
     transition: all 0.15s ease;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-  
-  .arrow-button:hover:not(:disabled) {
-    background: #edf2f7;
-    border-color: #cbd5e0;
-    color: #2d3748;
-  }
-  
-  .arrow-button:active:not(:disabled) {
-    background: #e2e8f0;
-    transform: scale(0.95);
-  }
-  
-  .arrow-button:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
   }
   
 </style>

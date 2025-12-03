@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { writable, derived } from 'svelte/store';
 import { calculateExploreMode, calculateTargetMode, validateInputs } from '@utils/calculations.js';
+import { updateURLDebounced } from '@/utils/urlState';
 
 /**
  * @typedef {import('@utils/calculations.js').InputState} InputState
@@ -38,7 +39,7 @@ import { calculateExploreMode, calculateTargetMode, validateInputs } from '@util
  * Default input values
  * @type {InputState}
  */
-const DEFAULT_INPUTS = {
+export const DEFAULT_INPUTS = {
   mode: 'explore',
   currency: 'EUR',
   principal: 0,
@@ -54,6 +55,43 @@ const DEFAULT_INPUTS = {
  * Raw user inputs
  */
 export const inputStore = writable(DEFAULT_INPUTS);
+
+/**
+ * Flag to prevent URL updates during initial load
+ * @type {boolean}
+ */
+let isInitializing = true;
+
+/**
+ * Subscribe to inputStore and update URL when values change
+ */
+inputStore.subscribe(($inputs) => {
+  // Don't update URL during initial page load
+  if (isInitializing) return;
+  
+  // Update URL with debounce
+  updateURLDebounced($inputs, 1000);
+});
+
+/**
+ * Initialize store from URL parameters
+ * @param {Partial<InputState>} urlState
+ */
+export function initializeFromURL(urlState) {
+  isInitializing = true;
+  
+  if (urlState) {
+    inputStore.update(current => ({
+      ...current,
+      ...urlState
+    }));
+  }
+  
+  // Allow URL updates after initialization
+  setTimeout(() => {
+    isInitializing = false;
+  }, 100);
+}
 
 /**
  * Derived calculation results
