@@ -7,7 +7,7 @@
     GridComponent,
     LegendComponent
   } from 'echarts/components';
-  import { CanvasRenderer } from 'echarts/renderers';
+  import { SVGRenderer } from 'echarts/renderers';
   import { getStackedAreaConfig } from '@utils/chartConfig.js';
   
   /**
@@ -30,7 +30,7 @@
     GridComponent,
     LegendComponent,
     LineChart,
-    CanvasRenderer
+    SVGRenderer
   ]);
   
   /** @type {HTMLDivElement} */
@@ -86,6 +86,7 @@
 <style>
   .chart-container {
     width: 100%;
+    min-width: 360px;
     min-height: 400px;
   }
 </style>

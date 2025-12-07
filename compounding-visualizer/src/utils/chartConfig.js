@@ -9,11 +9,12 @@ import { formatCurrency } from './formatting.js';
  * Get common chart theme colors
  */
 export const CHART_COLORS = {
-  contributions: '#2c5282', // Dark blue
-  interest: '#90b8d8',      // Light blue
+  contributions: '#99063c',
+  interest: '#3f3569',
   background: '#f7fafc',
   grid: '#e2e8f0',
-  text: '#2d3748'
+  text: '#2d3748',
+  textWhite: '#ffffff',
 };
 
 /**
@@ -27,12 +28,12 @@ export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted
   const years = yearlyData.map(d => `Year ${d.year}`);
   const contributions = yearlyData.map(d => d.contributions);
   const interest = yearlyData.map(d => d.interest);
-  
-  // For inflation-adjusted, we need to recalculate the stacked values
-  const inflationAdjustedContributions = showInflationAdjusted 
+
+  // For inflation-adjusted, recalculate stacked values
+  const inflationAdjustedContributions = showInflationAdjusted
     ? yearlyData.map(d => d.inflationAdjustedTotal - (d.inflationAdjustedTotal - d.contributions))
     : contributions;
-  
+
   const inflationAdjustedInterest = showInflationAdjusted
     ? yearlyData.map(d => d.inflationAdjustedTotal - inflationAdjustedContributions[yearlyData.indexOf(d)])
     : interest;
@@ -49,19 +50,19 @@ export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted
       },
       formatter: (params) => {
         if (!params || params.length === 0) return '';
-        
+
         const yearIndex = params[0].dataIndex;
         const data = yearlyData[yearIndex];
-        
+
         let html = `<strong>Year ${data.year}</strong><br/>`;
         html += `Total: ${formatCurrency(showInflationAdjusted ? data.inflationAdjustedTotal : data.total, currency)}<br/>`;
         html += `<span style="color:${CHART_COLORS.contributions}">●</span> Contributions: ${formatCurrency(data.contributions, currency)}<br/>`;
         html += `<span style="color:${CHART_COLORS.interest}">●</span> Interest: ${formatCurrency(data.interest, currency)}`;
-        
+
         if (showInflationAdjusted) {
           html += `<br/><em style="color:#718096; font-size:12px;">Inflation-adjusted values</em>`;
         }
-        
+
         return html;
       }
     },
@@ -112,18 +113,26 @@ export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted
         type: 'line',
         stack: 'Total',
         areaStyle: {
-          color: CHART_COLORS.contributions
+          color: CHART_COLORS.contributions,
+          opacity: 0.9
         },
         lineStyle: {
           width: 0
         },
-        emphasis: {
-          focus: 'series'
-        },
-        smooth: true,
+        showSymbol: false,
+            emphasis: {
+      focus: 'series',
+      itemStyle: {
+        color: CHART_COLORS.contributions,  // Marker fill color
+        borderColor: '#ffffff',              // White border
+        borderWidth: 2,                      // Border thickness
+        shadowBlur: 4,                       // Shadow blur
+        shadowColor: 'rgba(0, 0, 0, 0.3)'   // Shadow color
+      },
+      symbolSize: 8  // Size of the hover marker
+    },
         data: showInflationAdjusted ? inflationAdjustedContributions : contributions,
-        animation: true,
-        animationDuration: 1000,
+
         animationEasing: 'cubicOut'
       },
       {
@@ -131,19 +140,26 @@ export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted
         type: 'line',
         stack: 'Total',
         areaStyle: {
-          color: CHART_COLORS.interest
+          color: CHART_COLORS.interest,
+          opacity: 0.9
         },
         lineStyle: {
           width: 0
         },
-        emphasis: {
-          focus: 'series'
-        },
-        smooth: true,
+        showSymbol: false,
+            emphasis: {
+      focus: 'series',
+      itemStyle: {
+        color: CHART_COLORS.contributions,  // Marker fill color
+        borderColor: '#ffffff',              // White border
+        borderWidth: 2,                      // Border thickness
+        shadowBlur: 4,                       // Shadow blur
+        shadowColor: 'rgba(0, 0, 0, 0.3)'   // Shadow color
+      },
+      symbolSize: 8  // Size of the hover marker
+    },
         data: showInflationAdjusted ? inflationAdjustedInterest : interest,
-        animation: true,
-        animationDuration: 1000,
-        animationEasing: 'cubicOut'
+
       }
     ]
   };
@@ -157,13 +173,13 @@ export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted
  * @returns {Object} ECharts option object
  */
 export function getPieChartConfig(finalYearData, currency, showInflationAdjusted = false) {
-  const total = showInflationAdjusted 
-    ? finalYearData.inflationAdjustedTotal 
+  const total = showInflationAdjusted
+    ? finalYearData.inflationAdjustedTotal
     : finalYearData.total;
-  
+
   const contributionsValue = finalYearData.contributions;
   const interestValue = total - contributionsValue;
-  
+
   return {
     backgroundColor: 'transparent',
     tooltip: {
@@ -186,22 +202,21 @@ export function getPieChartConfig(finalYearData, currency, showInflationAdjusted
       {
         name: 'Breakdown',
         type: 'pie',
-        radius: ['40%', '70%'],
+        radius: ['20%', '80%'],
         center: ['50%', '45%'],
         avoidLabelOverlap: false,
         itemStyle: {
-          borderRadius: 8,
-          borderColor: '#fff',
-          borderWidth: 2
+          borderRadius: 2,
+          // borderColor: '#fff',
+          // borderWidth: 2
         },
         label: {
           show: true,
-          position: 'outside',
+          position: 'inside',
           formatter: (params) => {
             return `${params.percent}%`;
           },
-          color: CHART_COLORS.text,
-          fontSize: 14,
+          fontSize: 16,
           fontWeight: 'bold'
         },
         emphasis: {
@@ -222,23 +237,29 @@ export function getPieChartConfig(finalYearData, currency, showInflationAdjusted
           length2: 10
         },
         data: [
-          { 
-            value: contributionsValue, 
+          {
+            value: contributionsValue,
             name: 'Your contributions',
             itemStyle: {
               color: CHART_COLORS.contributions
+            },
+            label: {
+              color: '#ffffff' // White text for darker background
             }
           },
-          { 
-            value: interestValue, 
+          {
+            value: interestValue,
             name: 'Total interest earned',
             itemStyle: {
               color: CHART_COLORS.interest
+            },
+            label: {
+              color: '#000000' // Black text for lighter background
             }
           }
         ],
         animation: true,
-        animationDuration: 1000,
+        animationDuration: 500,
         animationEasing: 'cubicOut'
       }
     ]

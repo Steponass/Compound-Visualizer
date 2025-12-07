@@ -29,6 +29,7 @@
       "@/*": ["src/*"],
       "@lib/*": ["src/lib/*"],
       "@components/*": ["src/lib/components/*"],
+      "@providers/*": ["src/lib/providers/*"],
       "@stores/*": ["src/lib/stores/*"],
       "@utils/*": ["src/utils/*"],
       "@styles/*": ["src/styles/*"],

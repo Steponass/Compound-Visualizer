@@ -308,7 +308,7 @@
     transition: all 0.2s ease;
     touch-action: pan-x; /* Only allow horizontal panning */
     user-select: none;
-    max-width: 300px;
+    max-width: 240px;
   }
   
   label {

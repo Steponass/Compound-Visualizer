@@ -1,5 +1,5 @@
 <script>
-    // @ts-nocheck
+  // @ts-nocheck
   import { inputStore, calculatorActions } from "@stores/calculator.js";
   import WheelPicker from "@components/WheelPicker.svelte";
   import {
@@ -26,37 +26,38 @@
 </script>
 
 <div class="inputs-section">
-  <!-- Mode Selector -->
-  <div class="control-group">
-    <label>
-      Mode:
-      <select
-        value={inputs.mode}
-        on:change={(e) => calculatorActions.setMode(e.target.value)}
-      >
-        <option value="explore">Explore</option>
-        <option value="target">Target</option>
-      </select>
-    </label>
-  </div>
+  <div class="mode-and-currency">
+    <!-- Mode Selector -->
+    <div class="control-group">
+      <label>
+        Mode:
+        <select
+          value={inputs.mode}
+          on:change={(e) => calculatorActions.setMode(e.target.value)}
+        >
+          <option value="explore">Explore</option>
+          <option value="target">Target</option>
+        </select>
+      </label>
+    </div>
 
-  <!-- Currency Selector -->
-  <div class="control-group">
-    <label>
-      Currency:
-      <select
-        value={inputs.currency}
-        on:change={(e) => calculatorActions.setCurrency(e.target.value)}
-      >
-        <option value="EUR">EUR (€)</option>
-        <option value="USD">USD ($)</option>
-        <option value="GBP">GBP (£)</option>
-        <option value="AUD">AUD (A$)</option>
-        <option value="CAD">CAD (C$)</option>
-      </select>
-    </label>
+    <!-- Currency Selector -->
+    <div class="control-group">
+      <label>
+        Currency:
+        <select
+          value={inputs.currency}
+          on:change={(e) => calculatorActions.setCurrency(e.target.value)}
+        >
+          <option value="EUR">EUR (€)</option>
+          <option value="USD">USD ($)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="AUD">AUD (A$)</option>
+          <option value="CAD">CAD (C$)</option>
+        </select>
+      </label>
+    </div>
   </div>
-
   {#if !useTraditionalInputs}
     <!-- Wheel Inputs -->
     {#if inputs.mode === "explore"}
@@ -247,27 +248,15 @@
     {/if}
   {/if}
 
-  <!-- Toggle between wheel and traditional inputs -->
-  <div class="input-toggle">
-    <button
-      class="toggle-button"
-      on:click={() => (useTraditionalInputs = !useTraditionalInputs)}
-    >
-      {useTraditionalInputs
-        ? "Switch to Wheel Inputs"
-        : "Switch to Traditional Inputs"}
-    </button>
-  </div>
-
   <button class="reset-button" on:click={calculatorActions.resetToDefaults}>
     Reset to Defaults
   </button>
 </div>
 
 <style>
-  .inputs-section {
-    margin-bottom: 2rem;
-    max-width: 50%;
+  .mode-and-currency {
+    display: flex;
+    gap: var(--space-24px);
   }
 
   .control-group {
@@ -282,8 +271,6 @@
 
   label {
     display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
   }
 
   .checkbox-label {
@@ -308,43 +295,5 @@
   input[type="checkbox"] {
     width: auto;
     margin: 0;
-  }
-
-  .input-toggle {
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #e2e8f0;
-    text-align: center;
-  }
-
-  .toggle-button {
-    padding: 0.5rem 1rem;
-    font-size: 0.9rem;
-    color: #4a5568;
-    background: #f7fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .toggle-button:hover {
-    background: #edf2f7;
-    border-color: #cbd5e0;
-  }
-
-  .reset-button {
-    margin-top: 1rem;
-    padding: 0.75rem 1.5rem;
-    font-size: 1rem;
-    background: #007bff;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-  }
-
-  .reset-button:hover {
-    background: #0056b3;
   }
 </style>

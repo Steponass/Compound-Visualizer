@@ -6,6 +6,8 @@
   import Inputs from "@components/Inputs.svelte";
   import FaqAccordion from "@components/FaqAccordion.svelte";
   import Footer from "@components/Footer.svelte";
+  import Header from "./lib/components/Header.svelte";
+  import ThemeProvider from "@providers/ThemeProvider.svelte";
 
   // URL State management
   onMount(() => {
@@ -31,13 +33,16 @@
   });
 </script>
 
+<ThemeProvider />
+
+<Header/>
+
 <main>
-  <h1>Compound Interest Calculator</h1>
+  <div class="results-and-inputs">
+    <Results />
 
-  <Results />
-
-  <Inputs />
-
+    <Inputs />
+  </div>
   <FaqAccordion />
 </main>
 
@@ -45,15 +50,25 @@
 
 <style>
   main {
-    width: min(1024px, 100%);
+    width: min(1280px, 100%);
     margin-inline: auto;
     padding-inline: var(--space-8px);
     padding-block: var(--space-16px);
     font-family: "Asap", "Adjusted Arial Fallback", sans-serif;
+    container-type: inline-size;
   }
 
-  h1 {
-    font-size: var(--fontsize-h3);
-    text-align: center;
+  .results-and-inputs {
+    display: flex;
+    gap: var(--space-24-32px);
+
+    @container (width < 800px) {
+      flex-direction: column;
+          :global(.section-results) {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    }
   }
 </style>

@@ -86,7 +86,8 @@
 <style>
   .section-results {
     position: relative;
-    min-height: 600px;
+    /* min-height: 420px; */
     z-index: 3;
+    background-color: white;
   }
 </style>

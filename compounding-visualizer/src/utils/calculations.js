@@ -88,11 +88,7 @@ export function calculateExploreMode(params) {
     inflationEnabled,
     inflationRate
   } = params;
-  
-  console.log('calculateExploreMode called with:', {
-    inflationEnabled,
-    inflationRate
-  });
+
   
   const monthlyRate = getMonthlyRate(annualRate);
   /** @type {YearlyData[]} */

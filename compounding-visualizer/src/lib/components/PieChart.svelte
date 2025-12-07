@@ -6,7 +6,7 @@
     TooltipComponent,
     LegendComponent
   } from 'echarts/components';
-  import { CanvasRenderer } from 'echarts/renderers';
+  import { SVGRenderer } from 'echarts/renderers';
   import { getPieChartConfig } from '@utils/chartConfig.js';
   
   /**
@@ -28,7 +28,7 @@
     TooltipComponent,
     LegendComponent,
     PieChart,
-    CanvasRenderer
+    SVGRenderer
   ]);
   
   /** @type {HTMLDivElement} */
@@ -50,6 +50,7 @@
     
     // Set initial options
     updateChart();
+    
     
     // Handle window resize
     resizeObserver = new ResizeObserver(() => {
