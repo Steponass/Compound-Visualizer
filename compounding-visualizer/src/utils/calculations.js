@@ -9,10 +9,11 @@
 /**
  * @typedef {Object} YearlyData
  * @property {number} year
- * @property {number} contributions
- * @property {number} interest
- * @property {number} total
- * @property {number} inflationAdjustedTotal
+ * @property {number} contributions - Total contributions in nominal dollars
+ * @property {number} interest - Interest earned in nominal dollars
+ * @property {number} total - Total balance in nominal dollars
+ * @property {number} realTotal - Total balance in today's dollars (purchasing power)
+ * @property {number} realInterest - Interest earned in today's dollars (purchasing power)
  */
 
 /**
@@ -89,58 +90,46 @@ export function calculateExploreMode(params) {
     inflationRate
   } = params;
 
-  
-  const monthlyRate = getMonthlyRate(annualRate);
+  // Calculate effective rate: if inflation is enabled, subtract inflation from the return rate
+  const effectiveAnnualRate = inflationEnabled ? (annualRate - inflationRate) : annualRate;
+  const monthlyRate = getMonthlyRate(effectiveAnnualRate);
+
   /** @type {YearlyData[]} */
   const yearlyData = [];
-  
+
   let balance = principal;
   let totalContributions = principal;
-  
+
   for (let year = 1; year <= years; year++) {
     // Process 12 months for this year
     for (let month = 1; month <= 12; month++) {
       // Add monthly contribution
       balance += monthlyContribution;
       totalContributions += monthlyContribution;
-      
-      // Apply monthly interest
+
+      // Apply monthly interest (already adjusted for inflation if enabled)
       balance = balance * (1 + monthlyRate);
     }
-    
-    // Calculate inflation-adjusted value
-    let inflationAdjustedBalance;
-    if (inflationEnabled) {
-      inflationAdjustedBalance = balance / Math.pow(1 + inflationRate, year);
-      
-      // Debug on last year
-      if (year === years) {
-        console.log('Year', year, ':', {
-          balance,
-          inflationRate,
-          discountFactor: Math.pow(1 + inflationRate, year),
-          inflationAdjustedBalance
-        });
-      }
-    } else {
-      inflationAdjustedBalance = balance;
-    }
-    
+
+    // Calculate interest earned
+    const interest = balance - totalContributions;
+
     yearlyData.push({
       year,
       contributions: totalContributions,
-      interest: balance - totalContributions,
+      interest: interest,
       total: balance,
-      inflationAdjustedTotal: inflationAdjustedBalance
+      realTotal: balance,
+      realInterest: interest
     });
   }
-  
+
   const lastYear = yearlyData[yearlyData.length - 1];
-  
+
   return {
     yearlyData,
     finalBalance: lastYear.total,
-    inflationAdjustedFinalBalance: lastYear.inflationAdjustedTotal,
+    inflationAdjustedFinalBalance: lastYear.realTotal,
     totalContributions,
     totalInterest: lastYear.interest
   };
@@ -161,21 +150,18 @@ export function calculateTargetMode(params) {
     inflationEnabled,
     inflationRate
   } = params;
-  
-  // Adjust target for inflation if enabled
-  const adjustedTarget = inflationEnabled
-    ? targetAmount * Math.pow(1 + inflationRate, years)
-    : targetAmount;
-  
-  const monthlyRate = getMonthlyRate(annualRate);
+
+  // Calculate effective rate: if inflation is enabled, subtract inflation from the return rate
+  const effectiveAnnualRate = inflationEnabled ? (annualRate - inflationRate) : annualRate;
+  const monthlyRate = getMonthlyRate(effectiveAnnualRate);
   const totalMonths = years * 12;
-  
-  // Future value of principal with monthly compounding
+
+  // Future value of principal with monthly compounding (using effective rate)
   const futureValueOfPrincipal = principal * Math.pow(1 + monthlyRate, totalMonths);
-  
+
   // Remaining amount needed from monthly contributions
-  const amountNeededFromContributions = adjustedTarget - futureValueOfPrincipal;
-  
+  const amountNeededFromContributions = targetAmount - futureValueOfPrincipal;
+
   // If principal alone exceeds target, monthly contribution is 0
   if (amountNeededFromContributions <= 0) {
     return {
@@ -190,17 +176,17 @@ export function calculateTargetMode(params) {
       })
     };
   }
-  
+
   // Future value of annuity formula solved for payment (PMT)
   // FV = PMT × [((1 + r)^n - 1) / r]
   // PMT = FV / [((1 + r)^n - 1) / r]
-  
+
   const growthFactor = Math.pow(1 + monthlyRate, totalMonths);
   const monthlyPaymentNeeded = amountNeededFromContributions / ((growthFactor - 1) / monthlyRate);
-  
+
   // Clamp to reasonable bounds
   const clampedMonthlyPayment = Math.max(0, Math.min(monthlyPaymentNeeded, 100000));
-  
+
   return {
     requiredMonthlyContribution: clampedMonthlyPayment,
     yearlyData: generateYearlyDataForTarget({

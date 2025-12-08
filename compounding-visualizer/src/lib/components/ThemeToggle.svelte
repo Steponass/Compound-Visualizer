@@ -53,10 +53,10 @@
   .theme-toggle {
     min-width: var(--space-32px);
     min-height: var(--space-32px);
-    color: red;
     border: none;
     background-color: transparent;
   }
+
   .toggle-icon {
     display: flex;
     align-items: center;
@@ -65,13 +65,14 @@
     width: 100%;
     height: 100%;
   }
+  
   .icon {
     position: absolute;
     padding: var(--space-4px);
     opacity: 0;
     --icon-scale: 1;
     transform: rotate(-180deg) scale(calc(0.3 * var(--icon-scale)));
-    transition: all 0.3s ease-in-out;
+    transition: all 0.6s ease-in-out;
   }
 
   .icon.visible {

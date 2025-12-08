@@ -42,12 +42,12 @@ import { updateURLDebounced } from '@/utils/urlState';
 export const DEFAULT_INPUTS = {
   mode: 'explore',
   currency: 'EUR',
-  principal: 0,
+  principal: 100,
   monthlyContribution: 100,
   years: 20,
   annualRate: 0.07,
   inflationEnabled: false,
-  inflationRate: 0.03,
+  inflationRate: 0.00,
   targetAmount: 100000
 };
 

@@ -1,0 +1,13 @@
+body {
+  background-color: var(--clr-bg-base);
+}
+
+  .chart-container {
+    width: 40vw;
+    min-height: 300px;
+
+    @media (max-width: 800px) {
+    max-height: 340px;
+      width: 100%;
+    }
+  }

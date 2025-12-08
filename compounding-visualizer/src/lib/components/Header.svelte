@@ -9,16 +9,18 @@
 
 <style>
   header {
+    width: 100%;
     padding-block: var(--space-8px);
-    padding-inline: var(--space-4-8px);
+    padding-inline: var(--space-12px);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background-color: var(--clr-bg-raised);
     box-shadow: var(--shadow-elevation-1);
 
   }
-    h1 {
+  
+  h1 {
     font-size: var(--fontsize-h6);
-    text-align: center;
   }
 </style>

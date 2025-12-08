@@ -1,19 +1,19 @@
 
 [data-theme="light"] {
-  --clr-primary: oklch(0.8703 0.176 91.91);
-  --clr-bg-base: hsl(48, 100%, 96%);
-  --clr-bg-raised: hsl(48, 100%, 97%);
-  --clr-bg-overlay: hsl(48, 100%, 98%);
-  --clr-bg: oklch(0.9899 0.0164 95.22);
-  --clr-txt-strong: oklch(0.1339 0.0026 106.74);
-  --clr-txt-weak: oklch(0.2652 0.0079 84.59);
-  --clr-stroke-strong: hsl(48, 50%, 65%);
-  --clr-stroke-weak: hsl(48, 29%, 80%);
+  --clr-primary: hsl(288, 51%, 33%);
+  --clr-secondary: hsl(48, 95%, 58%);
+  --clr-tertiary: hsl(24, 88%, 55%);
+  --clr-bg-base: hsl(24, 98%, 96%);
+  --clr-bg-raised: hsl(24, 98%, 97%);
+  --clr-bg-overlay: hsl(24, 98%, 98%);
+  --clr-txt-strong: hsl(288, 51%, 5%);
+  --clr-txt-weak: hsl(288, 15%, 20%);
+  --clr-stroke-strong: hsl(24, 58%, 55%);
+  --clr-stroke-weak: hsl(24, 38%, 75%);
 
   /* SHADOWS */
   /* 1st - "direct"
    2nd - "ambient" */
-
 
 --shadow-elevation-1: 
 0    2px 3px -1px hsla(0, 0%, 26%, 0.3),
@@ -36,15 +36,16 @@
 }
 
 :root[data-theme="dark"] {
-  --clr-primary: oklch(0.8715 0.174 92.47);
-  --clr-bg-base: oklch(0.1961 0.0039 95.26);
-  --clr-bg-raised: hsl(48, 6%, 12%);
-  --clr-bg-overlay: hsl(48, 6%, 16%);
-  --clr-bg: oklch(0.1961 0.0042 84.59);
-  --clr-stroke-strong: hsl(48, 60%, 20%);
-  --clr-stroke-weak: hsl(48, 60%, 15%);
-  --clr-txt-strong: oklch(0.9875 0.0026 106.45);
-  --clr-txt-weak: oklch(0.9299 0.0084 95.14);
+  --clr-primary: hsl(288, 51%, 33%);
+  --clr-secondary: hsl(48, 95%, 58%);
+  --clr-tertiary: hsl(24, 88%, 55%);
+  --clr-bg-base: hsl(288, 10%, 12%);
+  --clr-bg-raised: hsl(288, 10%, 15%);
+  --clr-bg-overlay: hsl(288, 10%, 18%);
+  --clr-txt-strong: hsl(48, 97%, 99%);
+  --clr-txt-weak: hsl(48, 40%, 90%);
+  --clr-stroke-strong: hsl(47, 85%, 48%);
+  --clr-stroke-weak: hsl(47, 75%, 38%);
 }
 
 /* SPACING, RADIUS */

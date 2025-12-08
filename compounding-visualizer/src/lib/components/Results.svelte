@@ -14,7 +14,6 @@
 
 <section class="section-results">
   <!-- Charts Section -->
-  {#if results.yearlyData.length > 0}
     <ChartSwitcher bind:activeChart />
 
     {#if activeChart === "area"}
@@ -30,7 +29,6 @@
         showInflationAdjusted={inputs.inflationEnabled}
       />
     {/if}
-  {/if}
 
   {#if results.mode === "explore"}
     <p>
@@ -41,7 +39,7 @@
 
     {#if inputs.inflationEnabled}
       <p>
-        Inflation-adjusted: <strong
+        Real value (purchasing power): <strong
           >{formatCurrency(
             results.inflationAdjustedFinalBalance,
             inputs.currency
@@ -86,8 +84,7 @@
 <style>
   .section-results {
     position: relative;
-    /* min-height: 420px; */
     z-index: 3;
-    background-color: white;
+    background-color: var(--clr-bg-raised);
   }
 </style>

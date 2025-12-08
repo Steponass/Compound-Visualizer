@@ -44,13 +44,13 @@
   
   onMount(() => {
     if (!chartContainer) return;
-    
+
     // Initialize chart
     chartInstance = echarts.init(chartContainer);
-    
+
     // Set initial options
     updateChart();
-    
+
     // Handle window resize
     resizeObserver = new ResizeObserver(() => {
       chartInstance?.resize();
@@ -84,9 +84,5 @@
 </div>
 
 <style>
-  .chart-container {
-    width: 100%;
-    min-width: 360px;
-    min-height: 400px;
-  }
+
 </style>

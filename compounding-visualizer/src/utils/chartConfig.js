@@ -9,12 +9,10 @@ import { formatCurrency } from './formatting.js';
  * Get common chart theme colors
  */
 export const CHART_COLORS = {
-  contributions: '#99063c',
-  interest: '#3f3569',
-  background: '#f7fafc',
+  contributions: '#6E2980',
+  interest: '#FACF2E',
   grid: '#e2e8f0',
-  text: '#2d3748',
-  textWhite: '#ffffff',
+  text: 'red',
 };
 
 /**
@@ -26,17 +24,14 @@ export const CHART_COLORS = {
  */
 export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted = false) {
   const years = yearlyData.map(d => `Year ${d.year}`);
+
+  // Contributions are always shown in nominal terms (what you actually put in)
   const contributions = yearlyData.map(d => d.contributions);
-  const interest = yearlyData.map(d => d.interest);
 
-  // For inflation-adjusted, recalculate stacked values
-  const inflationAdjustedContributions = showInflationAdjusted
-    ? yearlyData.map(d => d.inflationAdjustedTotal - (d.inflationAdjustedTotal - d.contributions))
-    : contributions;
-
-  const inflationAdjustedInterest = showInflationAdjusted
-    ? yearlyData.map(d => d.inflationAdjustedTotal - inflationAdjustedContributions[yearlyData.indexOf(d)])
-    : interest;
+  // Interest is shown in real terms (purchasing power) when inflation is toggled on
+  const interest = showInflationAdjusted
+    ? yearlyData.map(d => d.realInterest)
+    : yearlyData.map(d => d.interest);
 
   return {
     backgroundColor: 'transparent',
@@ -55,12 +50,16 @@ export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted
         const data = yearlyData[yearIndex];
 
         let html = `<strong>Year ${data.year}</strong><br/>`;
-        html += `Total: ${formatCurrency(showInflationAdjusted ? data.inflationAdjustedTotal : data.total, currency)}<br/>`;
-        html += `<span style="color:${CHART_COLORS.contributions}">●</span> Contributions: ${formatCurrency(data.contributions, currency)}<br/>`;
-        html += `<span style="color:${CHART_COLORS.interest}">●</span> Interest: ${formatCurrency(data.interest, currency)}`;
 
         if (showInflationAdjusted) {
-          html += `<br/><em style="color:#718096; font-size:12px;">Inflation-adjusted values</em>`;
+          html += `Total (Real): ${formatCurrency(data.realTotal, currency)}<br/>`;
+          html += `<span style="color:${CHART_COLORS.contributions}">●</span> Contributions: ${formatCurrency(data.contributions, currency)}<br/>`;
+          html += `<span style="color:${CHART_COLORS.interest}">●</span> Interest (Real): ${formatCurrency(data.realInterest, currency)}`;
+          html += `<br/><em style="color:#718096; font-size:12px;">Real = Purchasing power in today's dollars</em>`;
+        } else {
+          html += `Total: ${formatCurrency(data.total, currency)}<br/>`;
+          html += `<span style="color:${CHART_COLORS.contributions}">●</span> Contributions: ${formatCurrency(data.contributions, currency)}<br/>`;
+          html += `<span style="color:${CHART_COLORS.interest}">●</span> Interest: ${formatCurrency(data.interest, currency)}`;
         }
 
         return html;
@@ -131,7 +130,7 @@ export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted
       },
       symbolSize: 8  // Size of the hover marker
     },
-        data: showInflationAdjusted ? inflationAdjustedContributions : contributions,
+        data: contributions,
 
         animationEasing: 'cubicOut'
       },
@@ -158,7 +157,7 @@ export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted
       },
       symbolSize: 8  // Size of the hover marker
     },
-        data: showInflationAdjusted ? inflationAdjustedInterest : interest,
+        data: interest,
 
       }
     ]
@@ -173,12 +172,13 @@ export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted
  * @returns {Object} ECharts option object
  */
 export function getPieChartConfig(finalYearData, currency, showInflationAdjusted = false) {
-  const total = showInflationAdjusted
-    ? finalYearData.inflationAdjustedTotal
-    : finalYearData.total;
-
+  // Contributions are always nominal (what you actually put in)
   const contributionsValue = finalYearData.contributions;
-  const interestValue = total - contributionsValue;
+
+  // Interest is shown as real (purchasing power) when inflation is toggled on
+  const interestValue = showInflationAdjusted
+    ? finalYearData.realInterest
+    : finalYearData.interest;
 
   return {
     backgroundColor: 'transparent',

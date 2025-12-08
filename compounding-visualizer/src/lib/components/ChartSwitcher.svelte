@@ -21,9 +21,7 @@
     on:click={() => handleSwitch('area')}
     aria-label="Show area chart"
   >
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 256 256">
-      <path fill="currentColor" d="M232 208a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V48a8 8 0 0 1 16 0v94.37L90.73 98a8 8 0 0 1 10.07-.38l58.81 44.11L218.73 90a8 8 0 1 1 10.54 12l-64 56a8 8 0 0 1-10.07.38l-58.81-44.11L40 163.63V200h184a8 8 0 0 1 8 8"/>
-    </svg>
+    <svg viewBox="0 0 128 128"><path d="M13 13V115H115M21 84 38 63l17 6L72 48l17 9 17-19"/></svg>
   </button>
   
   <button
@@ -32,31 +30,31 @@
     on:click={() => handleSwitch('pie')}
     aria-label="Show pie chart"
   >
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 256 256">
-      <path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m88 104a87.62 87.62 0 0 1-6.4 32.94l-44.7-27.49a15.92 15.92 0 0 0-6.24-2.23l-22.22-3.08a8.3 8.3 0 0 1-5.66-4.92a8 8 0 0 1 .67-7.58l16.1-23.14c.23-.33.47-.65.72-1L174.8 54.4A88.06 88.06 0 0 1 216 128M40 128a88 88 0 0 1 122.3-81.42L140 82.75l-15.82 22.74a24 24 0 0 0-2 25.34a24.37 24.37 0 0 0 16.41 14.26l22.21 3.08l45.48 27.94a88 88 0 0 1-166.26-47.86Z"/>
-    </svg>
+    <svg viewBox="0 0 128 128"><path d="M67 13a55 55 90 0148 47H67ZM60 67V20a47 47 90 1048 47Z"/></svg>
   </button>
 </div>
 
 <style>
   .chart-switcher {
     position: absolute;
-    right: 5%;
-    bottom: 36%;
+    right: var(--space-12px);
+    bottom: var(--space-4px);
     display: flex;
-    gap: 0.5rem;
-    justify-content: center;
-    margin: 1.5rem 0;
+    flex-direction: column;
+    gap: var(--space-4px);
     z-index: 1;
   }
   
   .switcher-button {
     display: flex;
-    align-items: center;
-    padding: var(--space-8px) var(--space-12px);
-    color: #4a5568;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    padding: var(--space-4px) var(--space-4px);
   }
   
+  .switcher-button svg {
+    width: 24px; 
+    height: 24px; 
+    fill: none; 
+    stroke: #000000; 
+    stroke-width: 5;
+  }
 </style>

@@ -38,11 +38,11 @@
 <Header/>
 
 <main>
-  <div class="results-and-inputs">
+  <section class="results-and-inputs">
     <Results />
 
     <Inputs />
-  </div>
+  </section>
   <FaqAccordion />
 </main>
 
@@ -52,23 +52,23 @@
   main {
     width: min(1280px, 100%);
     margin-inline: auto;
-    padding-inline: var(--space-8px);
+    padding-inline: var(--space-8-12px);
     padding-block: var(--space-16px);
-    font-family: "Asap", "Adjusted Arial Fallback", sans-serif;
     container-type: inline-size;
   }
 
   .results-and-inputs {
     display: flex;
-    gap: var(--space-24-32px);
-
-    @container (width < 800px) {
+    justify-content: space-between;
+    gap: var(--space-48-64px);
+    @container (max-width: 800px) {
       flex-direction: column;
-          :global(.section-results) {
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      :global(.section-results) {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
     }
-    }
+
   }
 </style>

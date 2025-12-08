@@ -13,3 +13,28 @@
     <p>Boggle book. Investopedia. </p>
   </details>
 </section>
+
+<style>
+  .faq-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8px);
+    margin-block-start: var(--space-16-24px);
+    margin-block-end: var(--space-48px);
+  }
+
+  details {
+    background-color: var(--clr-bg-raised);
+    padding: var(--space-12px) var(--space-8-12px);
+    border: 0.5px solid var(--clr-stroke-weak);
+    border-radius: var(--radius-8px);
+  }
+
+  summary { 
+    /* list-style: none; */
+  }
+  summary::marker {
+    color: var(--clr-primary);
+  }
+
+</style>

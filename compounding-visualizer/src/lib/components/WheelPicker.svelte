@@ -34,18 +34,41 @@
   
   /** @type {number} */
   let currentIndex = 0;
-  
-  // Find initial index based on value
-  $: currentIndex = items.findIndex(item => item.value === value);
-  
+
+  // Track if component is mounted
+  let isMounted = false;
+
+  // Reactive statement: update currentIndex and scroll when value or items change
+  $: {
+    // Use tolerance for floating point comparison
+    const targetIndex = items.findIndex(item => Math.abs(item.value - value) < 0.0001);
+    if (targetIndex !== -1) {
+      // Always update currentIndex
+      const shouldScroll = targetIndex !== currentIndex;
+      currentIndex = targetIndex;
+
+      // Scroll if mounted and index changed
+      if (isMounted && scrollContainer && shouldScroll) {
+        scrollToIndex(targetIndex, false);
+      }
+    }
+  }
+
   onMount(async () => {
     if (!scrollContainer) return;
-    
+
     await tick();
-    
-    // Scroll to initial value
-    scrollToIndex(currentIndex, false);
-    
+
+    // Scroll to initial value (use tolerance for floating point comparison)
+    const initialIndex = items.findIndex(item => Math.abs(item.value - value) < 0.0001);
+    if (initialIndex !== -1) {
+      currentIndex = initialIndex;
+      scrollToIndex(initialIndex, false);
+    }
+
+    // Mark as mounted after initial scroll
+    isMounted = true;
+
     // Add scroll listener - this is the main way values are detected
     scrollContainer.addEventListener('scroll', handleScroll, { passive: true });
   });
@@ -99,23 +122,6 @@
     if (newValue !== value) {
       onChange(newValue);
     }
-  }
-  
-  /**
-   * Snap to nearest item
-   */
-  function snapToNearest() {
-    if (!scrollContainer) return;
-    
-    const firstItem = scrollContainer.querySelector('.wheel-item');
-    if (!firstItem) return;
-    
-    const itemElement = /** @type {HTMLElement} */ (firstItem);
-    const itemWidth = itemElement.offsetWidth;
-    const scrollLeft = scrollContainer.scrollLeft;
-    const nearestIndex = Math.round(scrollLeft / itemWidth);
-    
-    scrollToIndex(nearestIndex, true);
   }
   
   /**
@@ -221,10 +227,11 @@
 </script>
 
 <div class="wheel-wrapper">
-  {#if label}
     <!-- svelte-ignore a11y_label_has_associated_control -->
-    <label class="wheel-label">{label}</label>
-  {/if}
+    <label class="wheel-label">
+      {label}
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"></path></svg>
+    </label>
   
   <div 
     class="wheel-container"
@@ -245,9 +252,7 @@
       aria-label="Decrease value"
       type="button"
     >
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256">
-        <path fill="currentColor" d="M165.66 202.34a8 8 0 0 1-11.32 11.32l-80-80a8 8 0 0 1 0-11.32l80-80a8 8 0 0 1 11.32 11.32L91.31 128Z"/>
-      </svg>
+      <svg viewBox="0 0 128 128"><path d="M83 24 42 64l41 40"/></svg>
     </button>
     
     <div 
@@ -280,9 +285,7 @@
       aria-label="Increase value"
       type="button"
     >
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256">
-        <path fill="currentColor" d="M181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32Z"/>
-      </svg>
+      <svg viewBox="0 0 128 128"><path d="m45 24 41 40-41 40"/></svg>
     </button>
   </div>
 </div>
@@ -290,6 +293,7 @@
 <style>
   .wheel-wrapper {
     margin-block: var(--space-12-16px);
+    margin-inline: auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -299,27 +303,29 @@
   .wheel-container {
     position: relative;
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem;
-    background: #fff;
-    border: 2px solid #e2e8f0;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-    touch-action: pan-x; /* Only allow horizontal panning */
+    /* padding-block: var(--space-8px); */
+    background: var(--clr-bg-raised);
+    border: 2px solid var(--clr-stroke-weak);
+    border-radius: var(--radius-8px);
+    touch-action: pan-x;
     user-select: none;
-    max-width: 240px;
+    width: max(200px, 10vw);
   }
   
-  label {
-    font-size: var(--fontsize-h6);
+  .wheel-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4px);
+    @media (min-width: 800px) {
+          font-size: var(--fontsize-h6);
+    }
   }
 
   .wheel-scroll {
     flex: 1;
     display: flex;
     overflow-x: auto;
-    overflow-y: hidden; /* Prevent vertical scroll */
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     scrollbar-width: none;
@@ -339,27 +345,24 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    font-family: "Asap", "Adjusted Arial Fallback", sans-serif;
     font-weight: 600;
     font-size: var(--fontsize-h6);
-    color: #4a5568;
+    color: var(--clr-txt-strong);
     scroll-snap-align: center;
     transition: all 0.2s ease;
     pointer-events: none;
   }
   
   .arrow-button {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    background: #f7fafc;
-    border: 1px solid #e2e8f0;
-    color: #4a5568;
-    cursor: pointer;
-    transition: all 0.15s ease;
+    width: 40px;
+    height: 48px;
+    border: none;
+    border-radius: var(--radius-8px);
+    background-color: var(--clr-bg-overlay);
   }
   
+    .arrow-button svg {
+      fill: var(--clr-primary);
+    }
 </style>
