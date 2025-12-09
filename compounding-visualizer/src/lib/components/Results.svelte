@@ -30,6 +30,8 @@
       />
     {/if}
 
+
+    <div class="results-text">
   {#if results.mode === "explore"}
     <p>
       You'll have: <strong
@@ -49,13 +51,13 @@
     {/if}
 
     <p>
-      Total contributions: {formatCurrency(
+      Contributions: {formatCurrency(
         results.totalContributions,
         inputs.currency
       )} ({formatPercentage(results.totalContributions / results.finalBalance)})
     </p>
     <p>
-      Total interest earned: {formatCurrency(
+      Interest: {formatCurrency(
         results.totalInterest,
         inputs.currency
       )} ({formatPercentage(results.totalInterest / results.finalBalance)})
@@ -79,6 +81,7 @@
       </p>
     {/if}
   {/if}
+  </div>
 </section>
 
 <style>
@@ -86,5 +89,12 @@
     position: relative;
     z-index: 3;
     background-color: var(--clr-bg-raised);
+    border-radius: var(--radius-16px);
+    min-height: 400px;
+  }
+
+  .results-text {
+    padding-block: var(--space-12px);
+    padding-inline: var(--space-16px);
   }
 </style>

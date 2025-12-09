@@ -44,8 +44,8 @@
   --clr-bg-overlay: hsl(288, 10%, 18%);
   --clr-txt-strong: hsl(48, 97%, 99%);
   --clr-txt-weak: hsl(48, 40%, 90%);
-  --clr-stroke-strong: hsl(47, 85%, 48%);
-  --clr-stroke-weak: hsl(47, 75%, 38%);
+  --clr-stroke-strong: hsl(24, 58%, 55%);
+  --clr-stroke-weak: hsl(24, 28%, 25%);
 }
 
 /* SPACING, RADIUS */

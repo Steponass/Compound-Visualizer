@@ -1,19 +1,23 @@
 <script>
   import { onMount, onDestroy, tick } from 'svelte';
-  
+  import InfoPopover from '@components/InfoPopover.svelte';
+
   /**
    * @typedef {import('@utils/wheelHelpers.js').WheelItem} WheelItem
    */
-  
+
   /** @type {WheelItem[]} */
   export let items = [];
-  
+
   /** @type {number} */
   export let value;
-  
+
   /** @type {string} */
   export let label = '';
-  
+
+  /** @type {string} */
+  export let helpText = '';
+
   /** @type {(newValue: number) => void} */
   export let onChange = () => {};
   
@@ -37,6 +41,9 @@
 
   // Track if component is mounted
   let isMounted = false;
+
+  // Generate unique ID for popover
+  const popoverId = `popover-${label.replace(/\s+/g, '-').toLowerCase()}-${Math.random().toString(36).substring(2, 9)}`;
 
   // Reactive statement: update currentIndex and scroll when value or items change
   $: {
@@ -230,7 +237,18 @@
     <!-- svelte-ignore a11y_label_has_associated_control -->
     <label class="wheel-label">
       {label}
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"></path></svg>
+      {#if helpText}
+        <button
+          class="info-icon"
+          popovertarget={popoverId}
+          aria-label="More information about {label}"
+          type="button"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"></path>
+          </svg>
+        </button>
+      {/if}
     </label>
   
   <div 
@@ -290,6 +308,13 @@
   </div>
 </div>
 
+{#if helpText}
+  <InfoPopover
+    id={popoverId}
+    content={helpText}
+  />
+{/if}
+
 <style>
   .wheel-wrapper {
     margin-block: var(--space-12-16px);
@@ -297,7 +322,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: var(--space-8-12px);
+    gap: var(--space-12-16px);
   }
   
   .wheel-container {
@@ -319,6 +344,28 @@
     @media (min-width: 800px) {
           font-size: var(--fontsize-h6);
     }
+  }
+
+  .info-icon {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--clr-txt-strong);
+    opacity: 0.5;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .info-icon:hover {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  .info-icon:active {
+    transform: scale(0.95);
   }
 
   .wheel-scroll {
@@ -358,10 +405,16 @@
     width: 40px;
     height: 48px;
     border: none;
-    border-radius: var(--radius-8px);
     background-color: var(--clr-bg-overlay);
   }
   
+  .left {
+    border-radius: var(--radius-8px) 0 0 var(--radius-8px);
+  }
+  .right {
+    border-radius: 0 var(--radius-8px) var(--radius-8px) 0;
+  }
+
     .arrow-button svg {
       fill: var(--clr-primary);
     }

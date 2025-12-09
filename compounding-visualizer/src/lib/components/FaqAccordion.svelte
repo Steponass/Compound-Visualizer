@@ -1,16 +1,38 @@
 <section class="faq-container">
   <details>
     <summary>What's the best way to save money?</summary>
-    <p>Regularity, low cost.</p>
+    <ol>
+      <li>Do it regularly.</li>
+      <li>
+        Invest in the entire market, not specific businesses. For example, <a
+          href="https://www.google.com/finance/quote/VOO:NYSEARCA?hl=en&window=MAX"
+          target="_blank"
+          rel="noopener noreferrer">S&P500</a
+        > covers 500 biggest stocks in the US.
+      </li>
+      <li>Low-cost. An S&P500 ETF shouldn't cost more than 0.20%.</li>
+    </ol>
   </details>
   <details>
     <summary>Should I get a financial advisor?</summary>
-    <p>Should you ask a barber if you need a haircut?</p>
-    <p>If you plan to keep it simple, don't.</p>
+    <ul>
+      <li>
+        Plan to keep it simple? Don't. Unless it's a relative who will help you
+        for free.
+      </li>
+    </ul>
   </details>
   <details>
     <summary>Where can I read more about it?</summary>
-    <p>Boggle book. Investopedia. </p>
+    <ul>
+      <li>
+        <a
+          href="https://www.goodreads.com/book/show/171127.The_Little_Book_of_Common_Sense_Investing"
+          target="_blank"
+          rel="noopener noreferrer">This is a classic</a
+        >
+      </li>
+    </ul>
   </details>
 </section>
 
@@ -30,11 +52,23 @@
     border-radius: var(--radius-8px);
   }
 
-  summary { 
+  summary {
     /* list-style: none; */
   }
   summary::marker {
     color: var(--clr-primary);
   }
 
+  ul,
+  ol {
+    margin-top: var(--space-12px);
+    list-style-position: inside;
+  }
+
+  a {
+    text-decoration: underline;
+    &:hover {
+      text-decoration: none;
+    }
+  }
 </style>

@@ -5,9 +5,6 @@
 
 <style>
   footer {
-    position: fixed;
-    width: 100%;
-    bottom: 0;
     display: flex;
     justify-content: space-between;
     padding-block: var(--space-8px);

@@ -61,17 +61,19 @@
     <!-- Wheel Inputs -->
     {#if inputs.mode === "explore"}
       <WheelPicker
-        label="Starting with"
+        label="Start with"
         items={principalItems}
         value={inputs.principal}
         onChange={(val) => calculatorActions.setPrincipal(val)}
+        helpText="This is your initial investment amount. It's the lump sum you're starting with before any monthly contributions."
       />
 
       <WheelPicker
-        label="Monthly savings"
+        label="Add monthly"
         items={monthlyItems}
         value={inputs.monthlyContribution}
         onChange={(val) => calculatorActions.setMonthlyContribution(val)}
+        helpText="The amount you plan to invest or save each month. Regular contributions can significantly boost your total savings through compound growth."
       />
     {:else}
       <WheelPicker
@@ -79,6 +81,7 @@
         items={targetAmountItems}
         value={inputs.targetAmount}
         onChange={(val) => calculatorActions.setTargetAmount(val)}
+        helpText="Your savings goal. The calculator will work backwards to show you what monthly contributions you need to reach this target."
       />
 
       <WheelPicker
@@ -86,6 +89,7 @@
         items={principalItems}
         value={inputs.principal}
         onChange={(val) => calculatorActions.setPrincipal(val)}
+        helpText="This is your initial investment amount. It's the lump sum you're starting with before any monthly contributions."
       />
     {/if}
 
@@ -94,13 +98,15 @@
       items={yearsItems}
       value={inputs.years}
       onChange={(val) => calculatorActions.setYears(val)}
+      helpText="The time period over which your investment will grow. The longer the time horizon, the more powerful compound interest becomes."
     />
 
     <WheelPicker
-      label="Expected return"
+      label="Interest rate"
       items={interestRateItems}
       value={inputs.annualRate}
       onChange={(val) => calculatorActions.setAnnualRate(val)}
+      helpText="The average annual rate of return you expect on your investment. Stock market historical averages are around 7-10%, but returns vary. Conservative estimates help with realistic planning."
     />
 
     <!-- Inflation Toggle -->
@@ -125,6 +131,7 @@
         items={inflationRateItems}
         value={inputs.inflationRate}
         onChange={(val) => calculatorActions.setInflationRate(val)}
+        helpText="The expected annual inflation rate. This adjusts your final amount to show its purchasing power in today's money. Historical average is around 2-3%."
       />
     {/if}
 

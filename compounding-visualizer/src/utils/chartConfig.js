@@ -6,14 +6,28 @@
 import { formatCurrency } from './formatting.js';
 
 /**
- * Get common chart theme colors
+ * Get the current value of a CSS custom property
+ * @param {string} propertyName - The CSS custom property name (e.g., '--clr-txt-strong')
+ * @returns {string} The computed value of the CSS custom property
  */
-export const CHART_COLORS = {
-  contributions: '#6E2980',
-  interest: '#FACF2E',
-  grid: '#e2e8f0',
-  text: 'red',
-};
+function getCSSCustomProperty(propertyName) {
+  return getComputedStyle(document.documentElement)
+    .getPropertyValue(propertyName)
+    .trim();
+}
+
+/**
+ * Get common chart theme colors
+ * @returns {Object} Chart color configuration
+ */
+export function getChartColors() {
+  return {
+    contributions: '#6E2980',
+    interest: '#FACF2E',
+    grid: '#D7BAA7',
+    text: getCSSCustomProperty('--clr-txt-strong'),
+  };
+}
 
 /**
  * Generate stacked area chart configuration
@@ -32,6 +46,8 @@ export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted
   const interest = showInflationAdjusted
     ? yearlyData.map(d => d.realInterest)
     : yearlyData.map(d => d.interest);
+
+  const CHART_COLORS = getChartColors();
 
   return {
     backgroundColor: 'transparent',
@@ -179,6 +195,8 @@ export function getPieChartConfig(finalYearData, currency, showInflationAdjusted
   const interestValue = showInflationAdjusted
     ? finalYearData.realInterest
     : finalYearData.interest;
+
+  const CHART_COLORS = getChartColors();
 
   return {
     backgroundColor: 'transparent',

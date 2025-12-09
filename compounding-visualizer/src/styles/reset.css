@@ -1,6 +1,6 @@
 /* CSS Reset based on Josh W Comeau and Step's own choices. Last edited Aug'25 */
-/* Disabled text-wrap:balance for headings for more accurate physics boundaries */
 /* Added button {cursor: pointer} */
+/* Dec'25 Removed list-style: none for ol, ul since default is OK */
 
 *,
 *::before,
@@ -49,6 +49,7 @@ h4,
 h5,
 h6 {
   overflow-wrap: normal;
+  text-wrap: balance;
 }
 
 p {
@@ -57,11 +58,6 @@ p {
 
 button {
   cursor: pointer;
-}
-
-ul,
-ol {
-  list-style: none;
 }
 
 :where(a),

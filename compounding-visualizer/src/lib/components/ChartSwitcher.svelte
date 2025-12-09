@@ -43,18 +43,23 @@
     flex-direction: column;
     gap: var(--space-4px);
     z-index: 1;
+    /* @media (max-width: 800px) {
+      flex-direction: row;
+    } */
   }
   
   .switcher-button {
     display: flex;
     padding: var(--space-4px) var(--space-4px);
+    background: none;
+    border-radius: var(--radius-4px);
   }
   
   .switcher-button svg {
     width: 24px; 
     height: 24px; 
     fill: none; 
-    stroke: #000000; 
+    stroke: var(--clr-txt-strong); 
     stroke-width: 5;
   }
 </style>

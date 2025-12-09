@@ -51,10 +51,12 @@
 <style>
   main {
     width: min(1280px, 100%);
+    height: 90vh;
     margin-inline: auto;
     padding-inline: var(--space-8-12px);
     padding-block: var(--space-16px);
     container-type: inline-size;
+    /* scrollbar-gutter: stable; */
   }
 
   .results-and-inputs {

@@ -56,6 +56,25 @@
       chartInstance?.resize();
     });
     resizeObserver.observe(chartContainer);
+
+    // Listen for theme changes
+    const themeObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.attributeName === 'data-theme') {
+          updateChart();
+        }
+      });
+    });
+
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+
+    // Cleanup theme observer
+    return () => {
+      themeObserver.disconnect();
+    };
   });
   
   onDestroy(() => {
