@@ -334,14 +334,15 @@
     border-radius: var(--radius-8px);
     touch-action: pan-x;
     user-select: none;
-    width: max(200px, 10vw);
+    /* width: min(256px, 80vw); */
+    max-width: 240px;
   }
   
   .wheel-label {
     display: flex;
     align-items: center;
     gap: var(--space-4px);
-    @media (min-width: 800px) {
+    @media (min-width: 768px) {
           font-size: var(--fontsize-h6);
     }
   }
@@ -387,6 +388,7 @@
   }
   
   .wheel-item {
+    min-height: 48px;
     flex-shrink: 0;
     width: 100%;
     display: flex;
@@ -417,5 +419,11 @@
 
     .arrow-button svg {
       fill: var(--clr-primary);
+    }
+
+    @media (pointer: coarse) {
+      button {
+        display: none;
+      }
     }
 </style>

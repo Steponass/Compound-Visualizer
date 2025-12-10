@@ -3,10 +3,10 @@ body {
 }
 
   .chart-container {
-    width: 40vw;
+    width: min(42vw, 500px);
     min-height: 300px;
 
-    @media (max-width: 800px) {
+    @media (max-width: 768px) {
     max-height: 340px;
       width: 100%;
     }

@@ -44,7 +44,7 @@ export const DEFAULT_INPUTS = {
   currency: 'EUR',
   principal: 100,
   monthlyContribution: 100,
-  years: 20,
+  years: 30,
   annualRate: 0.07,
   inflationEnabled: false,
   inflationRate: 0.00,

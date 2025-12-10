@@ -43,9 +43,6 @@
     flex-direction: column;
     gap: var(--space-4px);
     z-index: 1;
-    /* @media (max-width: 800px) {
-      flex-direction: row;
-    } */
   }
   
   .switcher-button {

@@ -50,10 +50,13 @@
 
 <style>
   main {
-    width: min(1280px, 100%);
-    height: 90vh;
+    width: min(1024px, 100%);
+    min-height: 90vh;
     margin-inline: auto;
-    padding-inline: var(--space-8-12px);
+    padding-inline: var(--space-32-48px);
+    @media (max-width: 768px) {
+      padding-inline: clamp(4px, -119.5294px + 34.3137vw, 144px);
+    }
     padding-block: var(--space-16px);
     container-type: inline-size;
     /* scrollbar-gutter: stable; */
@@ -61,9 +64,9 @@
 
   .results-and-inputs {
     display: flex;
-    justify-content: space-between;
+    /* justify-content: space-between; */
     gap: var(--space-48-64px);
-    @container (max-width: 800px) {
+    @container (max-width: 768px) {
       flex-direction: column;
       :global(.section-results) {
         position: sticky;

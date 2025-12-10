@@ -151,7 +151,7 @@ export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted
         animationEasing: 'cubicOut'
       },
       {
-        name: 'Total interest earned',
+        name: 'Interest',
         type: 'line',
         stack: 'Total',
         areaStyle: {
@@ -257,7 +257,7 @@ export function getPieChartConfig(finalYearData, currency, showInflationAdjusted
         data: [
           {
             value: contributionsValue,
-            name: 'Your contributions',
+            name: 'Contributions',
             itemStyle: {
               color: CHART_COLORS.contributions
             },
@@ -267,7 +267,7 @@ export function getPieChartConfig(finalYearData, currency, showInflationAdjusted
           },
           {
             value: interestValue,
-            name: 'Total interest earned',
+            name: 'Interest',
             itemStyle: {
               color: CHART_COLORS.interest
             },
