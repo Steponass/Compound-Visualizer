@@ -50,7 +50,7 @@
 
 <style>
   main {
-    width: min(1024px, 100%);
+    width: min(1048px, 100%);
     min-height: 90vh;
     margin-inline: auto;
     padding-inline: var(--space-32-48px);

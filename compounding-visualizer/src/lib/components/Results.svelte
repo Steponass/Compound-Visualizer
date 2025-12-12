@@ -63,7 +63,16 @@
       )} ({formatPercentage(results.totalInterest / results.finalBalance)})
     </p>
   {:else}
-    <p>
+      {#if results.yearlyData.length > 0}
+      <p class="target-sum">
+        Target sum: {formatCurrency(
+          results.yearlyData[results.yearlyData.length - 1].total,
+          inputs.currency
+        )}
+      </p>
+    {/if}
+
+    <p class="need-to-save">
       You need to save: <strong
         >{formatCurrency(
           results.requiredMonthlyContribution,
@@ -72,14 +81,7 @@
       >
     </p>
 
-    {#if results.yearlyData.length > 0}
-      <p>
-        Final balance: {formatCurrency(
-          results.yearlyData[results.yearlyData.length - 1].total,
-          inputs.currency
-        )}
-      </p>
-    {/if}
+
   {/if}
   </div>
 </section>
@@ -96,5 +98,13 @@
   .results-text {
     padding-block: var(--space-12px);
     padding-inline: var(--space-16px);
+  }
+
+  .target-sum {
+    font-size: var(--fontsize-h6);
+  }
+
+  .need-to-save {
+    font-size: var(--fontsize-h5);
   }
 </style>

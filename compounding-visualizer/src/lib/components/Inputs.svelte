@@ -138,7 +138,13 @@
 </div>
 
 <style>
+
+  .inputs-container {
+      align-self: center;
+  }
+
   .mode-and-currency {
+    margin-block-end: var(--space-24-32px);
     display: flex;
     justify-content: space-between;
     gap: var(--space-24px);

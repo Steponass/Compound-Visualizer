@@ -41,7 +41,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-8px);
-    margin-block-start: var(--space-16-24px);
+    margin-block-start: var(--space-48-64px);
     margin-block-end: var(--space-48px);
   }
 
@@ -52,9 +52,6 @@
     border-radius: var(--radius-8px);
   }
 
-  summary {
-    /* list-style: none; */
-  }
   summary::marker {
     color: var(--clr-primary);
   }

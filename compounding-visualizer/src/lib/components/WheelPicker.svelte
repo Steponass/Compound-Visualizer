@@ -251,7 +251,7 @@
       {/if}
     </label>
   
-  <div 
+  <div
     class="wheel-container"
     on:keydown={handleKeydown}
     tabindex="0"
@@ -272,13 +272,20 @@
     >
       <svg viewBox="0 0 128 128"><path d="M83 24 42 64l41 40"/></svg>
     </button>
-    
-    <div 
-      class="wheel-scroll" 
+
+    <div class="scroll-hint left" aria-hidden="true">
+      <svg viewBox="0 0 128 128">
+        <title>chevron-left-double</title>
+        <path d="M69 24 28 64l41 40m31-80L59 64l41 40"/>
+      </svg>
+    </div>
+
+    <div
+      class="wheel-scroll"
       bind:this={scrollContainer}
     >
       {#each items as item, index (item.value)}
-        <div 
+        <div
           class="wheel-item"
           class:selected={index === currentIndex}
           class:adjacent={Math.abs(index - currentIndex) === 1}
@@ -290,7 +297,14 @@
         </div>
       {/each}
     </div>
-    
+
+    <div class="scroll-hint right" aria-hidden="true">
+      <svg viewBox="0 0 128 128">
+        <title>chevron-right-double</title>
+        <path d="M59 24l41 40-41 40M28 24 69 64 28 104"/>
+      </svg>
+    </div>
+
     <button
       class="arrow-button right"
       on:click={() => handleArrowClick(1)}
@@ -323,8 +337,17 @@
     justify-content: space-between;
     align-items: center;
     gap: var(--space-12-16px);
+    container: inline-size;
   }
   
+  .wheel-label {
+    min-width: 13ch;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4px);
+    font-size: var(--fontsize-h6);
+  }
+
   .wheel-container {
     position: relative;
     display: flex;
@@ -335,28 +358,22 @@
     touch-action: pan-x;
     user-select: none;
     /* width: min(256px, 80vw); */
-    max-width: 240px;
-  }
-  
-  .wheel-label {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4px);
-    @media (min-width: 768px) {
-          font-size: var(--fontsize-h6);
+    max-width: 230px;
+    @container (max-width: 400px) {
+      max-width: 200px;
     }
   }
+  
+
 
   .info-icon {
     background: none;
     border: none;
-    padding: 0;
-    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--clr-txt-strong);
-    opacity: 0.5;
+    opacity: 0.7;
     transition: opacity 0.2s ease, transform 0.2s ease;
   }
 
@@ -365,9 +382,6 @@
     transform: scale(1.1);
   }
 
-  .info-icon:active {
-    transform: scale(0.95);
-  }
 
   .wheel-scroll {
     flex: 1;
@@ -395,7 +409,7 @@
     align-items: center;
     justify-content: center;
     font-family: "Asap", "Adjusted Arial Fallback", sans-serif;
-    font-weight: 600;
+    font-weight: 500;
     font-size: var(--fontsize-h6);
     color: var(--clr-txt-strong);
     scroll-snap-align: center;
@@ -421,9 +435,43 @@
       fill: var(--clr-primary);
     }
 
+    .scroll-hint {
+      display: none;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.8;
+    }
+
+    .scroll-hint.left {
+      left: 4px;
+    }
+
+    .scroll-hint.right {
+      right: 4px;
+    }
+
+    .scroll-hint svg {
+      width: 100%;
+      height: 100%;
+      stroke: var(--clr-primary);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
     @media (pointer: coarse) {
       button {
         display: none;
+      }
+
+      .scroll-hint {
+        display: block;
       }
     }
 </style>
