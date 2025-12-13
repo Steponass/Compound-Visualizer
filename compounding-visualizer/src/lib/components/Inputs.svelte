@@ -120,7 +120,7 @@
         />
         Adjust for inflation
       </label>
-        <button class="reset-button" on:click={calculatorActions.resetToDefaults}>
+        <button class="button" on:click={calculatorActions.resetToDefaults}>
     Reset to Defaults
         </button>
     </div>
@@ -140,7 +140,9 @@
 <style>
 
   .inputs-container {
-      align-self: center;
+      /* align-self: center; */
+      /* justify-content: space-between; */
+      margin-top: var(--space-16px);
   }
 
   .mode-and-currency {
@@ -172,14 +174,5 @@
     input[type=checkbox] {
       width: 16px;
       height: 16px;
-    }
-
-    .reset-button {
-      padding-block: var(--space-8px);
-      padding-inline: var(--space-8px);
-      margin-inline-start: var(--space-4px);
-      border: 0.5px solid var(--clr-stroke-weak);
-      border-radius: var(--radius-4px);
-      background-color: var(--clr-bg-raised);
     }
 </style>

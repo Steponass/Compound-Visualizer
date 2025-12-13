@@ -6,8 +6,15 @@
   import Inputs from "@components/Inputs.svelte";
   import FaqAccordion from "@components/FaqAccordion.svelte";
   import Footer from "@components/Footer.svelte";
-  import Header from "./lib/components/Header.svelte";
+  import Header from "@lib/components/Header.svelte";
   import ThemeProvider from "@providers/ThemeProvider.svelte";
+  import SplashScreen from "./lib/components/SplashScreen.svelte";
+
+  let showSplash = true;
+
+  function handleCloseSplash() {
+    showSplash = false;
+  }
 
   // URL State management
   onMount(() => {
@@ -22,7 +29,7 @@
         initializeFromURL(urlState);
       } else {
         // Invalid state - redirect to default
-        console.warn("Invalid URL parameters detected. Using defaults.");
+        console.warn("Invalid URL parameters detected. Using defaults insteaaaaad.");
         window.history.replaceState({}, "", window.location.pathname);
         initializeFromURL(null);
       }
@@ -34,6 +41,10 @@
 </script>
 
 <ThemeProvider />
+
+{#if showSplash}
+  <SplashScreen onClose={handleCloseSplash} />
+{/if}
 
 <Header/>
 
@@ -64,10 +75,10 @@
 
   .results-and-inputs {
     display: flex;
-    /* justify-content: space-between; */
-    gap: var(--space-48-64px);
+    justify-content: space-between;
     @container (max-width: 768px) {
       flex-direction: column;
+      gap: var(--space-48-64px);
       :global(.section-results) {
         position: sticky;
         top: 0;

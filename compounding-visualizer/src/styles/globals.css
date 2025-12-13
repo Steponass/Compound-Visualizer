@@ -2,13 +2,20 @@ body {
   background-color: var(--clr-bg-base);
 }
 
-  .chart-container {
-    width: min(42vw, 500px);
-    min-height: 300px;
+.chart-container {
+  width: min(42vw, 500px);
+  min-height: 300px;
 
-    @media (max-width: 768px) {
+  @media (max-width: 768px) {
     max-height: 340px;
-      width: 100%;
-    }
+    width: 100%;
   }
+}
 
+.button {
+  padding-block: var(--space-8px);
+  padding-inline: var(--space-8px);
+  border: 0.5px solid var(--clr-stroke-weak);
+  border-radius: var(--radius-4px);
+  background-color: var(--clr-bg-raised);
+}

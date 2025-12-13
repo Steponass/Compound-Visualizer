@@ -48,7 +48,7 @@ export const DEFAULT_INPUTS = {
   annualRate: 0.07,
   inflationEnabled: false,
   inflationRate: 0.00,
-  targetAmount: 100000
+  targetAmount: 1000000
 };
 
 /**

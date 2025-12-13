@@ -14,7 +14,16 @@ export function formatCurrencyValue(value, symbol = '€') {
   if (value < 10000) {
     return `${symbol}${value.toLocaleString('en-US')}`;
   }
-  
+
+  // Handle millions (≥1,000,000)
+  if (value >= 1000000) {
+    const millions = value / 1000000;
+    // Remove unnecessary decimals (e.g., 1.0M -> 1M, but keep 1.5M)
+    const formattedMillions = millions % 1 === 0 ? millions : millions.toFixed(1);
+    return `${symbol}${formattedMillions}M`;
+  }
+
+  // Handle thousands (10,000 - 999,999)
   const thousands = value / 1000;
   return `${symbol}${thousands}k`;
 }
@@ -44,7 +53,13 @@ export function formatPercentageValue(value) {
 export function generatePrincipalItems(currency = 'EUR') {
   const symbol = getCurrencySymbol(currency);
   const items = [];
-  
+
+  // Start with €0
+  items.push({
+    value: 0,
+    label: formatCurrencyValue(0, symbol)
+  });
+
   // €100 - €2,000 (step €100)
   for (let i = 100; i <= 2000; i += 100) {
     items.push({
@@ -89,14 +104,27 @@ export function generatePrincipalItems(currency = 'EUR') {
 export function generateMonthlyItems(currency = 'EUR') {
   const symbol = getCurrencySymbol(currency);
   const items = [];
-  
-  for (let i = 0; i <= 5000; i += 100) {
+
+  // Start with €0
+  items.push({
+    value: 0,
+    label: formatCurrencyValue(0, symbol)
+  });
+
+  // Add €50
+  items.push({
+    value: 50,
+    label: formatCurrencyValue(50, symbol)
+  });
+
+  // Continue with €100 increments from €100 onwards
+  for (let i = 100; i <= 5000; i += 100) {
     items.push({
       value: i,
       label: formatCurrencyValue(i, symbol)
     });
   }
-  
+
   return items;
 }
 

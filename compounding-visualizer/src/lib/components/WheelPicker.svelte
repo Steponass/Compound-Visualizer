@@ -273,13 +273,6 @@
       <svg viewBox="0 0 128 128"><path d="M83 24 42 64l41 40"/></svg>
     </button>
 
-    <div class="scroll-hint left" aria-hidden="true">
-      <svg viewBox="0 0 128 128">
-        <title>chevron-left-double</title>
-        <path d="M69 24 28 64l41 40m31-80L59 64l41 40"/>
-      </svg>
-    </div>
-
     <div
       class="wheel-scroll"
       bind:this={scrollContainer}
@@ -296,13 +289,6 @@
           {item.label}
         </div>
       {/each}
-    </div>
-
-    <div class="scroll-hint right" aria-hidden="true">
-      <svg viewBox="0 0 128 128">
-        <title>chevron-right-double</title>
-        <path d="M59 24l41 40-41 40M28 24 69 64 28 104"/>
-      </svg>
     </div>
 
     <button
@@ -351,21 +337,17 @@
   .wheel-container {
     position: relative;
     display: flex;
-    /* padding-block: var(--space-8px); */
     background: var(--clr-bg-raised);
     border: 2px solid var(--clr-stroke-weak);
     border-radius: var(--radius-8px);
     touch-action: pan-x;
     user-select: none;
-    /* width: min(256px, 80vw); */
     max-width: 230px;
     @container (max-width: 400px) {
       max-width: 200px;
     }
   }
   
-
-
   .info-icon {
     background: none;
     border: none;
@@ -395,16 +377,20 @@
     gap: 0;
     position: relative;
     touch-action: pan-x; /* Only allow horizontal panning */
+    /* Add padding to center first and last items */
+    padding-inline: calc((100% - 120px) / 2);
+    @media (pointer: coarse) {
+      padding-inline: calc((100% - 100px) / 2);
+    }
   }
-  
-  .wheel-scroll::-webkit-scrollbar {
-    display: none;
-  }
-  
+
+
+
   .wheel-item {
     min-height: 48px;
     flex-shrink: 0;
-    width: 100%;
+    /* Make items narrower so adjacent items are visible */
+    width: 120px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -415,8 +401,26 @@
     scroll-snap-align: center;
     transition: all 0.2s ease;
     pointer-events: none;
+    opacity: 0.4;
+    transform: scale(0.75);
+    @media (pointer: coarse) {
+      width: 100px;
+    }
   }
-  
+
+  /* Center/selected item: emphasized */
+  .wheel-item.selected {
+    opacity: 1;
+    transform: scale(1);
+    font-weight: 500;
+  }
+
+  /* Adjacent items: slightly more visible than others */
+  .wheel-item.adjacent {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+
   .arrow-button {
     width: 40px;
     height: 48px;
@@ -435,43 +439,9 @@
       fill: var(--clr-primary);
     }
 
-    .scroll-hint {
-      display: none;
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 32px;
-      height: 32px;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.8;
-    }
-
-    .scroll-hint.left {
-      left: 4px;
-    }
-
-    .scroll-hint.right {
-      right: 4px;
-    }
-
-    .scroll-hint svg {
-      width: 100%;
-      height: 100%;
-      stroke: var(--clr-primary);
-      stroke-width: 4;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-    }
-
     @media (pointer: coarse) {
       button {
         display: none;
-      }
-
-      .scroll-hint {
-        display: block;
       }
     }
 </style>

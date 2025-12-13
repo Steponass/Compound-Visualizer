@@ -93,6 +93,7 @@
     background-color: var(--clr-bg-raised);
     border-radius: var(--radius-16px);
     min-height: 400px;
+
   }
 
   .results-text {
