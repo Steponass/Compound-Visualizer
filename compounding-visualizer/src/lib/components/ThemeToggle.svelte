@@ -68,7 +68,7 @@
   
   .icon {
     position: absolute;
-    padding: var(--space-4px);
+    padding: var(--space-8px);
     opacity: 0;
     --icon-scale: 1;
     transform: rotate(-180deg) scale(calc(0.3 * var(--icon-scale)));

@@ -33,35 +33,42 @@
 
     <div class="results-text">
   {#if results.mode === "explore"}
-    <p>
-      You'll have: <strong
-        >{formatCurrency(results.finalBalance, inputs.currency)}</strong
-      >
-    </p>
+    <dl class="results-grid">
+      {#if inputs.inflationEnabled}
+        <dt>Real value:</dt>
+        <dd>
+          <strong
+            >{formatCurrency(
+              results.inflationAdjustedFinalBalance,
+              inputs.currency
+            )}</strong
+          >
+        </dd>
+      {:else}
+        <dt>You'll have:</dt>
+        <dd>
+          <strong
+            >{formatCurrency(results.finalBalance, inputs.currency)}</strong
+          >
+        </dd>
+      {/if}
 
-    {#if inputs.inflationEnabled}
-      <p>
-        Real value (purchasing power): <strong
-          >{formatCurrency(
-            results.inflationAdjustedFinalBalance,
-            inputs.currency
-          )}</strong
-        >
-      </p>
-    {/if}
+      <dt>Contributions:</dt>
+      <dd>
+        {formatCurrency(
+          results.totalContributions,
+          inputs.currency
+        )} <span class="percentage">({formatPercentage(results.totalContributions / results.finalBalance)})</span>
+      </dd>
 
-    <p>
-      Contributions: {formatCurrency(
-        results.totalContributions,
-        inputs.currency
-      )} ({formatPercentage(results.totalContributions / results.finalBalance)})
-    </p>
-    <p>
-      Interest: {formatCurrency(
-        results.totalInterest,
-        inputs.currency
-      )} ({formatPercentage(results.totalInterest / results.finalBalance)})
-    </p>
+      <dt>Interest:</dt>
+      <dd>
+        {formatCurrency(
+          results.totalInterest,
+          inputs.currency
+        )} <span class="percentage">({formatPercentage(results.totalInterest / results.finalBalance)})</span>
+      </dd>
+    </dl>
   {:else}
       {#if results.yearlyData.length > 0}
       <p class="target-sum">
@@ -101,11 +108,22 @@
     padding-inline: var(--space-16px);
   }
 
-  .target-sum {
-    font-size: var(--fontsize-h6);
+  .results-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-4px) var(--space-12px);
+    margin: 0;
   }
 
-  .need-to-save {
-    font-size: var(--fontsize-h5);
+  .results-grid dt {
+    text-align: left;
+  }
+
+  .results-grid dd {
+    text-align: left;
+  }
+
+  .target-sum, .need-to-save {
+    font-size: var(--fontsize-h6);
   }
 </style>

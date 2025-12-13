@@ -10,14 +10,20 @@
   import ThemeProvider from "@providers/ThemeProvider.svelte";
   import SplashScreen from "./lib/components/SplashScreen.svelte";
 
-  let showSplash = true;
+  const VISITED_KEY = 'has-visited-before';
+  let showSplash = false;
 
   function handleCloseSplash() {
     showSplash = false;
+    localStorage.setItem(VISITED_KEY, 'true');
   }
 
   // URL State management
   onMount(() => {
+    // Check if user has visited before
+    const hasVisitedBefore = localStorage.getItem(VISITED_KEY);
+    showSplash = !hasVisitedBefore;
+
     // Read URL parameters
     const searchParams = new URLSearchParams(window.location.search);
     const urlState = deserializeState(searchParams);

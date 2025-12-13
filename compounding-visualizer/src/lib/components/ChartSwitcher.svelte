@@ -38,7 +38,7 @@
   .chart-switcher {
     position: absolute;
     right: var(--space-12px);
-    bottom: var(--space-4px);
+    bottom: var(--space-16px);
     display: flex;
     flex-direction: column;
     gap: var(--space-4px);
@@ -48,15 +48,20 @@
   .switcher-button {
     display: flex;
     padding: var(--space-4px) var(--space-4px);
-    background: none;
+    border: 1px solid var(--clr-stroke-weak);
+    background-color: var(--clr-bg-overlay);
     border-radius: var(--radius-4px);
   }
   
+  .switcher-button.active {
+    border-color: var(--clr-stroke-strong);
+  }
+
   .switcher-button svg {
-    width: 24px; 
-    height: 24px; 
-    fill: none; 
-    stroke: var(--clr-txt-strong); 
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--clr-txt-strong);
     stroke-width: 5;
   }
 </style>
