@@ -76,3 +76,7 @@
   --radius-8px: 8px;
   --radius-16px: 16px;
 }
+
+:root {
+  --transition-hover: all 0.2s ease-in-out; 
+}

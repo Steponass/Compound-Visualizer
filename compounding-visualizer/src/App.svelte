@@ -84,7 +84,7 @@
     justify-content: space-between;
     @container (max-width: 768px) {
       flex-direction: column;
-      gap: var(--space-48-64px);
+      gap: var(--space-24-32px);
       :global(.section-results) {
         position: sticky;
         top: 0;

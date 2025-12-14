@@ -338,7 +338,7 @@
     position: relative;
     display: flex;
     background: var(--clr-bg-raised);
-    border: 2px solid var(--clr-stroke-weak);
+    border: 1px solid var(--clr-stroke-weak);
     border-radius: var(--radius-8px);
     touch-action: pan-x;
     user-select: none;
@@ -426,6 +426,14 @@
     height: 48px;
     border: none;
     background-color: var(--clr-bg-overlay);
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--clr-secondary);
+    }
+  }
+  &:active {
+    background-color: var(--clr-tertiary);
+  }
   }
   
   .left {

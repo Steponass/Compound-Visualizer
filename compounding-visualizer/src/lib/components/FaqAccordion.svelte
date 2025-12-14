@@ -50,6 +50,21 @@
     padding: var(--space-12px) var(--space-8-12px);
     border: 0.5px solid var(--clr-stroke-weak);
     border-radius: var(--radius-8px);
+    interpolate-size: allow-keywords;
+    &::details-content {
+      overflow: hidden;
+      height: 0;
+      transition: height 0.3s, content-visibility 0.3s;  
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  details[open]::details-content {
+  height: auto;
+}
+
+  summary {
+    padding-block: var(--space-4px);
   }
 
   summary::marker {

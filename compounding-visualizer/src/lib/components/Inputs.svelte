@@ -58,91 +58,89 @@
       </label>
     </div>
   </div>
-    <!-- Wheel Inputs -->
-    {#if inputs.mode === "explore"}
-      <WheelPicker
-        label="Start with"
-        items={principalItems}
-        value={inputs.principal}
-        onChange={(val) => calculatorActions.setPrincipal(val)}
-        helpText="Any start is a good start."
-      />
-
-      <WheelPicker
-        label="Add monthly"
-        items={monthlyItems}
-        value={inputs.monthlyContribution}
-        onChange={(val) => calculatorActions.setMonthlyContribution(val)}
-        helpText="Add regularly. Good times or bad."
-      />
-    {:else}
-      <WheelPicker
-        label="I want to save"
-        items={targetAmountItems}
-        value={inputs.targetAmount}
-        onChange={(val) => calculatorActions.setTargetAmount(val)}
-        helpText="What's your end goal? Set that, and you'll see how much you have to save monthly."
-      />
-
-      <WheelPicker
-        label="Starting with"
-        items={principalItems}
-        value={inputs.principal}
-        onChange={(val) => calculatorActions.setPrincipal(val)}
-        helpText="Any start is a good start."
-      />
-    {/if}
-
+  <!-- Wheel Inputs -->
+  {#if inputs.mode === "explore"}
     <WheelPicker
-      label="For how long"
-      items={yearsItems}
-      value={inputs.years}
-      onChange={(val) => calculatorActions.setYears(val)}
-      helpText="The longer the better. At 30 years it starts getting impressive. Try 40."
+      label="Start with"
+      items={principalItems}
+      value={inputs.principal}
+      onChange={(val) => calculatorActions.setPrincipal(val)}
+      helpText="Any start is a good start."
     />
 
     <WheelPicker
-      label="Interest rate"
-      items={interestRateItems}
-      value={inputs.annualRate}
-      onChange={(val) => calculatorActions.setAnnualRate(val)}
-      helpText="US stock market historical averages are around 7-10%. Don't expect higher, unless investing is your talent."
+      label="Add monthly"
+      items={monthlyItems}
+      value={inputs.monthlyContribution}
+      onChange={(val) => calculatorActions.setMonthlyContribution(val)}
+      helpText="Add regularly. Good times or bad."
+    />
+  {:else}
+    <WheelPicker
+      label="I want to save"
+      items={targetAmountItems}
+      value={inputs.targetAmount}
+      onChange={(val) => calculatorActions.setTargetAmount(val)}
+      helpText="What's your end goal? Set that, and you'll see how much you have to save monthly."
     />
 
-    <!-- Inflation Toggle -->
-    <div class="inflation_toggle_and_reset_btn">
-      <label class="checkbox-label">
-        <input
-          type="checkbox"
-          checked={inputs.inflationEnabled}
-          on:change={(e) =>
-            calculatorActions.setInflationEnabled(e.target.checked)}
-        />
-        Adjust for inflation
-      </label>
-        <button class="button" on:click={calculatorActions.resetToDefaults}>
-    Reset to Defaults
-        </button>
-    </div>
+    <WheelPicker
+      label="Starting with"
+      items={principalItems}
+      value={inputs.principal}
+      onChange={(val) => calculatorActions.setPrincipal(val)}
+      helpText="Any start is a good start."
+    />
+  {/if}
 
-    {#if inputs.inflationEnabled}
-      <WheelPicker
-        label="Inflation rate"
-        items={inflationRateItems}
-        value={inputs.inflationRate}
-        onChange={(val) => calculatorActions.setInflationRate(val)}
-        helpText="Historical average is around 2-3%. Inflation sucks: it decreases the value of your money."
+  <WheelPicker
+    label="For how long"
+    items={yearsItems}
+    value={inputs.years}
+    onChange={(val) => calculatorActions.setYears(val)}
+    helpText="The longer the better. At 30 years it starts getting impressive. Try 40."
+  />
+
+  <WheelPicker
+    label="Interest rate"
+    items={interestRateItems}
+    value={inputs.annualRate}
+    onChange={(val) => calculatorActions.setAnnualRate(val)}
+    helpText="US stock market historical averages are around 7-10%. Don't expect higher, unless investing is your talent."
+  />
+
+  <!-- Inflation Toggle -->
+  <div class="inflation_toggle_and_reset_btn">
+    <label class="checkbox-label">
+      <input
+        type="checkbox"
+        checked={inputs.inflationEnabled}
+        on:change={(e) =>
+          calculatorActions.setInflationEnabled(e.target.checked)}
       />
-    {/if}
+      Adjust for inflation
+    </label>
+    <button class="button" on:click={calculatorActions.resetToDefaults}>
+      Reset to Defaults
+    </button>
+  </div>
 
+  {#if inputs.inflationEnabled}
+    <WheelPicker
+      label="Inflation rate"
+      items={inflationRateItems}
+      value={inputs.inflationRate}
+      onChange={(val) => calculatorActions.setInflationRate(val)}
+      helpText="Historical average is around 2-3%. Inflation sucks: it decreases the value of your money."
+    />
+  {/if}
 </div>
 
 <style>
-
   .inputs-container {
-      /* align-self: center; */
-      /* justify-content: space-between; */
-      margin-top: var(--space-16px);
+    /* align-self: center; */
+    /* justify-content: space-between; */
+    margin-top: var(--space-16px);
   }
 
   .mode-and-currency {
@@ -153,26 +151,26 @@
   }
 
   .mode-and-currency select {
-      padding-block: var(--space-8px);
-      padding-inline: var(--space-8px);
-      margin-inline-start: var(--space-4px);
-      border: 0.5px solid var(--clr-stroke-weak);
-      border-radius: var(--radius-4px);
-      background-color: var(--clr-bg-raised);
-    }
-    
-    .inflation_toggle_and_reset_btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    padding-block: var(--space-8px);
+    padding-inline: var(--space-8px);
+    margin-inline-start: var(--space-4px);
+    border: 0.5px solid var(--clr-stroke-weak);
+    border-radius: var(--radius-4px);
+    background-color: var(--clr-bg-raised);
+  }
 
-    .inflation_toggle_and_reset_btn label {
-      font-size: var(--fontsize-h6);
-    }
+  .inflation_toggle_and_reset_btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
 
-    input[type=checkbox] {
-      width: 16px;
-      height: 16px;
-    }
+  .inflation_toggle_and_reset_btn label {
+    font-size: var(--fontsize-h6);
+  }
+
+  input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+  }
 </style>

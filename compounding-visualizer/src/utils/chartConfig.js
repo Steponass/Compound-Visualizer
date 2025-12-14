@@ -210,10 +210,11 @@ export function getPieChartConfig(finalYearData, currency, showInflationAdjusted
     },
     legend: {
       orient: 'horizontal',
-      bottom: '0%',
+      bottom: '2%',
       left: 'center',
       textStyle: {
-        color: CHART_COLORS.text
+        color: CHART_COLORS.text,
+        fontSize: 14,
       }
     },
     series: [

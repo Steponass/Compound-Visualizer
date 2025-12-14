@@ -72,7 +72,7 @@
     opacity: 0;
     --icon-scale: 1;
     transform: rotate(-180deg) scale(calc(0.3 * var(--icon-scale)));
-    transition: all 0.6s ease-in-out;
+    transition: all 0.4s ease-in-out;
   }
 
   .icon.visible {

@@ -12,10 +12,23 @@ body {
   }
 }
 
+*:focus-visible {
+    outline: 2px solid var(--clr-secondary);
+}
+
 .button {
   padding-block: var(--space-8px);
   padding-inline: var(--space-8px);
   border: 0.5px solid var(--clr-stroke-weak);
   border-radius: var(--radius-4px);
   background-color: var(--clr-bg-raised);
+  transition: var(--transition-hover);
+  @media (hover: hover) {
+    &:hover {
+    background-color: var(--clr-primary);
+    }
+  }
+  &:active {
+    background-color: var(--clr-primary);
+  }
 }

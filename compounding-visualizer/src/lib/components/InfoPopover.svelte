@@ -23,8 +23,8 @@
   }
 
   .info-popover::backdrop {
-    background-color: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(2px);
+    background-color: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(1px);
   }
 
   .popover-content {

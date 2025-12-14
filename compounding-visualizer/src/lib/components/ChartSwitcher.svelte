@@ -51,6 +51,15 @@
     border: 1px solid var(--clr-stroke-weak);
     background-color: var(--clr-bg-overlay);
     border-radius: var(--radius-4px);
+    transition: var(--transition-hover);
+    @media (hover: hover) {
+    &:hover {
+    background-color: var(--clr-primary);
+    }
+    }
+    &:active {
+    background-color: var(--clr-primary);
+  }
   }
   
   .switcher-button.active {
