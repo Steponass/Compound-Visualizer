@@ -20,7 +20,8 @@
 
 <div class="splash-screen">
     <div class="intro-container">
-        <p>Check out the power of compounding savings. Sounds boring? It's easiest way to build wealth.</p>
+        <p>Check out the power of compounding savings. It might sound boring as f**k&hellip;</p>
+        <p>&hellip; but it's the easiest way to build wealth!</p>
         <p>Do you want to...</p>
         <div class="splash-button-container">
         <button
@@ -65,6 +66,9 @@
     flex-direction: column;
   }
 
+  .intro-container p:last-of-type {
+  margin-top: var(--space-24px);
+}
   .splash-button-container {
     margin-top: var(--space-16px);
       display: grid;

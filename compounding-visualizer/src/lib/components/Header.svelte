@@ -16,7 +16,7 @@
     justify-content: space-between;
     align-items: center;
     background-color: var(--clr-bg-raised);
-    box-shadow: var(--shadow-elevation-1);
+    box-shadow: var(--shadow-elevation-2);
 
   }
   

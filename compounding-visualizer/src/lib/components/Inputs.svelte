@@ -141,13 +141,13 @@
     /* align-self: center; */
     /* justify-content: space-between; */
     margin-top: var(--space-16px);
+    padding-inline: var(--space-12px);
   }
 
   .mode-and-currency {
     margin-block-end: var(--space-24-32px);
     display: flex;
     justify-content: space-between;
-    gap: var(--space-24px);
   }
 
   .mode-and-currency select {
@@ -157,6 +157,7 @@
     border: 0.5px solid var(--clr-stroke-weak);
     border-radius: var(--radius-4px);
     background-color: var(--clr-bg-raised);
+    box-shadow: var(--shadow-elevation-1);
   }
 
   .inflation_toggle_and_reset_btn {

@@ -11,7 +11,7 @@
     padding-block: var(--space-8px);
     padding-inline: var(--space-12px);
     background-color: var(--clr-bg-raised);
-    box-shadow: var(--shadow-elevation-1);
+    box-shadow: var(--shadow-elevation-3);
   }
 
   a {

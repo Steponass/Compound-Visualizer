@@ -70,9 +70,12 @@
     width: min(1048px, 100%);
     min-height: 90vh;
     margin-inline: auto;
-    padding-inline: var(--space-32-48px);
-    @media (max-width: 768px) {
-      padding-inline: clamp(4px, -119.5294px + 34.3137vw, 144px);
+    /* padding-inline: var(--space-32-48px); */
+    /* @media (max-width: 768px) {
+      padding-inline: clamp(0px, -119.5294px + 34.3137vw, 144px);
+    } */
+    @media (468px < width < 768px) {
+      padding-inline: min(12%, 128px);
     }
     padding-block: var(--space-16px);
     container-type: inline-size;

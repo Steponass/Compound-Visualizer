@@ -3,9 +3,8 @@ body {
 }
 
 .chart-container {
-  width: min(42vw, 500px);
+  width: min(50vw, 600px);
   min-height: 300px;
-
   @media (max-width: 768px) {
     max-height: 340px;
     width: 100%;
@@ -23,9 +22,11 @@ body {
   border-radius: var(--radius-4px);
   background-color: var(--clr-bg-raised);
   transition: var(--transition-hover);
+  box-shadow: var(--shadow-elevation-4);
   @media (hover: hover) {
     &:hover {
     background-color: var(--clr-primary);
+    color: white;
     }
   }
   &:active {

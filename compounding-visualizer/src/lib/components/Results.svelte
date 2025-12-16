@@ -1,4 +1,5 @@
 <script>
+  import { onMount } from "svelte";
   import StackedChart from "@components/StackedChart.svelte";
   import PieChart from "@components/PieChart.svelte";
   import ChartSwitcher from "@components/ChartSwitcher.svelte";
@@ -10,86 +11,113 @@
 
   $: results = $derivedStore;
   $: inputs = $inputStore;
+
+  let sectionResults;
+
+  onMount(() => {
+    const handleScroll = () => {
+      if (sectionResults) {
+        const rect = sectionResults.getBoundingClientRect();
+        if (rect.top <= 0) {
+          sectionResults.classList.add("at-top");
+        } else {
+          sectionResults.classList.remove("at-top");
+        }
+      }
+    };
+
+    // Run once on mount to set initial state
+    handleScroll();
+
+    // Listen for scroll events
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    // Cleanup on component destroy
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  });
 </script>
 
-<section class="section-results">
+<section class="section-results" bind:this={sectionResults}>
   <!-- Charts Section -->
-    <ChartSwitcher bind:activeChart />
+  <ChartSwitcher bind:activeChart />
 
-    {#if activeChart === "area"}
-      <StackedChart
-        yearlyData={results.yearlyData}
-        currency={inputs.currency}
-        showInflationAdjusted={inputs.inflationEnabled}
-      />
+  {#if activeChart === "area"}
+    <StackedChart
+      yearlyData={results.yearlyData}
+      currency={inputs.currency}
+      showInflationAdjusted={inputs.inflationEnabled}
+    />
+  {:else}
+    <PieChart
+      yearlyData={results.yearlyData}
+      currency={inputs.currency}
+      showInflationAdjusted={inputs.inflationEnabled}
+    />
+  {/if}
+
+  <div class="results-text">
+    {#if results.mode === "explore"}
+      <dl class="results-grid">
+        {#if inputs.inflationEnabled}
+          <dt>Real value:</dt>
+          <dd>
+            <strong
+              >{formatCurrency(
+                results.inflationAdjustedFinalBalance,
+                inputs.currency
+              )}</strong
+            >
+          </dd>
+        {:else}
+          <dt>You'll have:</dt>
+          <dd>
+            <strong
+              >{formatCurrency(results.finalBalance, inputs.currency)}</strong
+            >
+          </dd>
+        {/if}
+
+        <dt>Contributions:</dt>
+        <dd>
+          {formatCurrency(results.totalContributions, inputs.currency)}
+          <span class="percentage"
+            >({formatPercentage(
+              results.totalContributions / results.finalBalance
+            )})</span
+          >
+        </dd>
+
+        <dt>Interest:</dt>
+        <dd>
+          {formatCurrency(results.totalInterest, inputs.currency)}
+          <span class="percentage"
+            >({formatPercentage(
+              results.totalInterest / results.finalBalance
+            )})</span
+          >
+        </dd>
+      </dl>
     {:else}
-      <PieChart
-        yearlyData={results.yearlyData}
-        currency={inputs.currency}
-        showInflationAdjusted={inputs.inflationEnabled}
-      />
-    {/if}
-
-
-    <div class="results-text">
-  {#if results.mode === "explore"}
-    <dl class="results-grid">
-      {#if inputs.inflationEnabled}
-        <dt>Real value:</dt>
-        <dd>
-          <strong
-            >{formatCurrency(
-              results.inflationAdjustedFinalBalance,
-              inputs.currency
-            )}</strong
-          >
-        </dd>
-      {:else}
-        <dt>You'll have:</dt>
-        <dd>
-          <strong
-            >{formatCurrency(results.finalBalance, inputs.currency)}</strong
-          >
-        </dd>
+      {#if results.yearlyData.length > 0}
+        <p class="target-sum">
+          Target sum: {formatCurrency(
+            results.yearlyData[results.yearlyData.length - 1].total,
+            inputs.currency
+          )}
+        </p>
       {/if}
 
-      <dt>Contributions:</dt>
-      <dd>
-        {formatCurrency(
-          results.totalContributions,
-          inputs.currency
-        )} <span class="percentage">({formatPercentage(results.totalContributions / results.finalBalance)})</span>
-      </dd>
-
-      <dt>Interest:</dt>
-      <dd>
-        {formatCurrency(
-          results.totalInterest,
-          inputs.currency
-        )} <span class="percentage">({formatPercentage(results.totalInterest / results.finalBalance)})</span>
-      </dd>
-    </dl>
-  {:else}
-      {#if results.yearlyData.length > 0}
-      <p class="target-sum">
-        Target sum: {formatCurrency(
-          results.yearlyData[results.yearlyData.length - 1].total,
-          inputs.currency
-        )}
+      <p class="need-to-save">
+        You need to save: <strong
+          >{formatCurrency(
+            results.requiredMonthlyContribution,
+            inputs.currency
+          )}/month</strong
+        >
       </p>
     {/if}
-
-    <p class="need-to-save">
-      You need to save: <strong
-        >{formatCurrency(
-          results.requiredMonthlyContribution,
-          inputs.currency
-        )}/month</strong
-      >
-    </p>
-
-
-  {/if}
   </div>
 </section>
 
@@ -99,10 +127,15 @@
     z-index: 3;
     background-color: var(--clr-bg-raised);
     border-radius: var(--radius-16px);
+    transition: border-radius 0.2s;
     min-height: 400px;
-
+    box-shadow: var(--shadow-elevation-1);
   }
 
+  .section-results:global(.at-top) {
+    border-radius: 0;
+  }
+  
   .results-text {
     padding-block: var(--space-12px);
     padding-inline: var(--space-16px);
@@ -123,7 +156,8 @@
     text-align: left;
   }
 
-  .target-sum, .need-to-save {
+  .target-sum,
+  .need-to-save {
     font-size: var(--fontsize-h6);
   }
 </style>

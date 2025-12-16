@@ -340,11 +340,12 @@
     background: var(--clr-bg-raised);
     border: 1px solid var(--clr-stroke-weak);
     border-radius: var(--radius-8px);
+        box-shadow: var(--shadow-elevation-1);
     touch-action: pan-x;
     user-select: none;
     max-width: 230px;
     @container (max-width: 400px) {
-      max-width: 200px;
+      max-width: 188px;
     }
   }
   

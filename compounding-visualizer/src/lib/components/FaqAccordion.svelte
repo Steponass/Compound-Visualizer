@@ -43,6 +43,7 @@
     gap: var(--space-8px);
     margin-block-start: var(--space-48-64px);
     margin-block-end: var(--space-48px);
+    padding-inline: var(--space-12px);
   }
 
   details {
@@ -51,6 +52,7 @@
     border: 0.5px solid var(--clr-stroke-weak);
     border-radius: var(--radius-8px);
     interpolate-size: allow-keywords;
+    box-shadow: var(--shadow-elevation-1);
     &::details-content {
       overflow: hidden;
       height: 0;
@@ -65,6 +67,7 @@
 
   summary {
     padding-block: var(--space-4px);
+    padding-inline: var(--space-8px);
   }
 
   summary::marker {
