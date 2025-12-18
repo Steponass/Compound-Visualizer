@@ -72,12 +72,23 @@
 
   summary::marker {
     color: var(--clr-primary);
+    font-size: var(--fontsize-body);
   }
 
   ul,
   ol {
     margin-top: var(--space-12px);
-    list-style-position: inside;
+    list-style-position: outside;
+    padding-inline-start: var(--space-24px);
+  }
+
+  ol li {
+    padding-inline-start: var(--space-8px);
+  }
+
+  ul li {
+    list-style-type: "👉";
+    padding-inline-start: var(--space-4px);
   }
 
   a {

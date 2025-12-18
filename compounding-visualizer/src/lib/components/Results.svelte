@@ -1,4 +1,5 @@
 <script>
+  // @ts-nocheck
   import { onMount } from "svelte";
   import StackedChart from "@components/StackedChart.svelte";
   import PieChart from "@components/PieChart.svelte";

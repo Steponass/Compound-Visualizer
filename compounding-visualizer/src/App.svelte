@@ -1,14 +1,14 @@
 <script>
   import { onMount } from "svelte";
   import { initializeFromURL } from "@stores/calculator.js";
-  import { deserializeState, isValidState } from "@utils/urlState.js";
+  import { deserializeState, isValidState } from "@utils/urlState.js"
+  import SplashScreen from "./lib/components/SplashScreen.svelte";;
+  import ThemeProvider from "@providers/ThemeProvider.svelte";
+  import Header from "@lib/components/Header.svelte";
   import Results from "@components/Results.svelte";
   import Inputs from "@components/Inputs.svelte";
   import FaqAccordion from "@components/FaqAccordion.svelte";
   import Footer from "@components/Footer.svelte";
-  import Header from "@lib/components/Header.svelte";
-  import ThemeProvider from "@providers/ThemeProvider.svelte";
-  import SplashScreen from "./lib/components/SplashScreen.svelte";
 
   const VISITED_KEY = 'has-visited-before';
   let showSplash = false;
@@ -35,7 +35,6 @@
         initializeFromURL(urlState);
       } else {
         // Invalid state - redirect to default
-        console.warn("Invalid URL parameters detected. Using defaults insteaaaaad.");
         window.history.replaceState({}, "", window.location.pathname);
         initializeFromURL(null);
       }
@@ -57,7 +56,6 @@
 <main>
   <section class="results-and-inputs">
     <Results />
-
     <Inputs />
   </section>
   <FaqAccordion />
@@ -70,16 +68,11 @@
     width: min(1048px, 100%);
     min-height: 90vh;
     margin-inline: auto;
-    /* padding-inline: var(--space-32-48px); */
-    /* @media (max-width: 768px) {
-      padding-inline: clamp(0px, -119.5294px + 34.3137vw, 144px);
-    } */
     @media (468px < width < 768px) {
-      padding-inline: min(12%, 128px);
+      padding-inline: 12%;
     }
     padding-block: var(--space-16px);
     container-type: inline-size;
-    /* scrollbar-gutter: stable; */
   }
 
   .results-and-inputs {

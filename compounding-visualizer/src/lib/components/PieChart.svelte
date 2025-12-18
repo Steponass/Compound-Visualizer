@@ -9,21 +9,11 @@
   import { SVGRenderer } from 'echarts/renderers';
   import { getPieChartConfig } from '@utils/chartConfig.js';
   
-  /**
-   * @typedef {import('@utils/calculations.js').YearlyData} YearlyData
-   * @typedef {import('@utils/calculations.js').Currency} Currency
-   */
-  
-  /** @type {YearlyData[]} */
   export let yearlyData;
-  
-  /** @type {Currency} */
   export let currency;
-  
-  /** @type {boolean} */
   export let showInflationAdjusted = false;
   
-  // Register required ECharts components
+  // Register ECharts components
   echarts.use([
     TooltipComponent,
     LegendComponent,
@@ -31,13 +21,8 @@
     SVGRenderer
   ]);
   
-  /** @type {HTMLDivElement} */
   let chartContainer;
-  
-  /** @type {echarts.ECharts | null} */
   let chartInstance = null;
-  
-  /** @type {ResizeObserver | null} */
   let resizeObserver = null;
   
   $: finalYearData = yearlyData[yearlyData.length - 1];

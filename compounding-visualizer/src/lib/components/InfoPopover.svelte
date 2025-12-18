@@ -1,37 +1,51 @@
 <script>
-  /** @type {string} */
-  export let content = '';
-
-  /** @type {string} */
-  export let id = '';
+  export let content = "";
+  export let id = "";
 </script>
 
-<div popover="auto" id={id} class="info-popover">
-  <div class="popover-content">
-    <p class="popover-text">
-      {content}
-    </p>
-  </div>
+<div popover="auto" {id} class="info-popover">
+  <p class="popover-text">
+    {content}
+  </p>
 </div>
 
 <style>
   .info-popover {
-    border: none;
-    margin: auto;
-    background: transparent;
     max-width: min(400px, 90vw);
+    margin: auto;
+    padding: var(--space-24px);
+    background-color: var(--clr-bg-overlay);
+    border: 1px solid var(--clr-stroke-strong);
+    border-radius: var(--radius-8px);
+    box-shadow: var(--shadow-elevation-5);
+    &:popover-open {
+      transform: translateY(0);
+      opacity: 1;
+      @starting-style {
+        opacity: 0;
+        transform: translateY(-64px);
+      }
+    }
+    transform: translateY(64px);
+    opacity: 0;
+    transition:
+      transform,
+      opacity,
+      0.2s allow-discrete;
   }
 
   .info-popover::backdrop {
-    background-color: rgba(0, 0, 0, 0.1);
+    background-color: hsla(0, 0%, 0%, 0.1);
     backdrop-filter: blur(1px);
+    opacity: 1;
+    transition: opacity 0.3s allow-discrete;
+    @starting-style {
+      opacity: 0;
+    }
   }
 
-  .popover-content {
-    background-color: var(--clr-bg-raised);
-    border: 2px solid var(--clr-stroke-weak);
-    border-radius: var(--radius-8px);
-    padding: var(--space-24px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  .info-popover::backdrop:not(:popover-open) {
+    opacity: 0;
+    backdrop-filter: blur(0px);
   }
 </style>

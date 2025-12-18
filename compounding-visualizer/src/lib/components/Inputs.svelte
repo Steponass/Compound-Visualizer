@@ -11,7 +11,6 @@
     generateTargetAmountItems,
   } from "@utils/wheelHelpers.js";
 
-  /** @type {boolean} */
   let useTraditionalInputs = false;
 
   $: inputs = $inputStore;
@@ -138,8 +137,6 @@
 
 <style>
   .inputs-container {
-    /* align-self: center; */
-    /* justify-content: space-between; */
     margin-top: var(--space-16px);
     padding-inline: var(--space-12px);
   }
@@ -173,5 +170,6 @@
   input[type="checkbox"] {
     width: 16px;
     height: 16px;
+    accent-color: var(--clr-secondary);
   }
 </style>

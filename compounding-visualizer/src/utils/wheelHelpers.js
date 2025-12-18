@@ -1,14 +1,5 @@
 /**
- * @typedef {Object} WheelItem
- * @property {number} value - Actual numeric value
- * @property {string} label - Display label
- */
-
-/**
  * Format currency value with smart abbreviation
- * @param {number} value
- * @param {string} symbol
- * @returns {string}
  */
 export function formatCurrencyValue(value, symbol = '€') {
   if (value < 10000) {
@@ -30,8 +21,6 @@ export function formatCurrencyValue(value, symbol = '€') {
 
 /**
  * Format percentage value
- * @param {number} value - Decimal value (e.g., 0.07 for 7%)
- * @returns {string}
  */
 export function formatPercentageValue(value) {
   const percent = value * 100;
@@ -47,8 +36,6 @@ export function formatPercentageValue(value) {
 /**
  * Generate wheel items for principal (starting with)
  * Adaptive steps: €100-€2k (€100), €2k-€10k (€500), €10k-€50k (€1k), €50k-€100k (€5k)
- * @param {string} currency
- * @returns {WheelItem[]}
  */
 export function generatePrincipalItems(currency = 'EUR') {
   const symbol = getCurrencySymbol(currency);
@@ -98,8 +85,6 @@ export function generatePrincipalItems(currency = 'EUR') {
 /**
  * Generate wheel items for monthly contribution
  * Simple: €0 - €5,000 (step €100)
- * @param {string} currency
- * @returns {WheelItem[]}
  */
 export function generateMonthlyItems(currency = 'EUR') {
   const symbol = getCurrencySymbol(currency);
@@ -131,7 +116,6 @@ export function generateMonthlyItems(currency = 'EUR') {
 /**
  * Generate wheel items for years
  * Simple: 10 - 50 (step 1)
- * @returns {WheelItem[]}
  */
 export function generateYearsItems() {
   const items = [];
@@ -149,7 +133,6 @@ export function generateYearsItems() {
 /**
  * Generate wheel items for interest rate
  * Simple: 3% - 15% (step 0.5%)
- * @returns {WheelItem[]}
  */
 export function generateInterestRateItems() {
   const items = [];
@@ -167,7 +150,6 @@ export function generateInterestRateItems() {
 /**
  * Generate wheel items for inflation rate
  * Simple: 0% - 10% (step 0.25%)
- * @returns {WheelItem[]}
  */
 export function generateInflationRateItems() {
   const items = [];
@@ -185,8 +167,6 @@ export function generateInflationRateItems() {
 /**
  * Generate wheel items for target amount
  * Adaptive steps: €100k-€1M (€50k), €1M-€10M (€500k)
- * @param {string} currency
- * @returns {WheelItem[]}
  */
 export function generateTargetAmountItems(currency = 'EUR') {
   const symbol = getCurrencySymbol(currency);
@@ -213,8 +193,6 @@ export function generateTargetAmountItems(currency = 'EUR') {
 
 /**
  * Get currency symbol
- * @param {string} currency
- * @returns {string}
  */
 function getCurrencySymbol(currency) {
   const symbols = {
@@ -230,9 +208,6 @@ function getCurrencySymbol(currency) {
 
 /**
  * Find closest item to a given value
- * @param {WheelItem[]} items
- * @param {number} value
- * @returns {WheelItem}
  */
 export function findClosestItem(items, value) {
   return items.reduce((prev, curr) => {

@@ -1,11 +1,5 @@
 /**
- * @typedef {import('./calculations.js').InputState} InputState
- */
-
-/**
  * Serialize input state to URL search params
- * @param {InputState} inputs
- * @returns {URLSearchParams}
  */
 export function serializeState(inputs) {
   const params = new URLSearchParams();
@@ -25,8 +19,6 @@ export function serializeState(inputs) {
 
 /**
  * Deserialize URL search params to input state
- * @param {URLSearchParams} searchParams
- * @returns {Partial<InputState> | null}
  */
 export function deserializeState(searchParams) {
   // If no params, return null to use defaults
@@ -36,23 +28,18 @@ export function deserializeState(searchParams) {
   
   const state = {};
   
-  // Mode
   const mode = searchParams.get('mode');
   if (mode) state.mode = mode;
   
-  // Currency
   const currency = searchParams.get('currency');
   if (currency) state.currency = currency;
   
-  // Principal
   const principal = searchParams.get('principal');
   if (principal) state.principal = parseFloat(principal);
   
-  // Monthly contribution
   const monthlyContribution = searchParams.get('monthlyContribution');
   if (monthlyContribution) state.monthlyContribution = parseFloat(monthlyContribution);
   
-  // Years
   const years = searchParams.get('years');
   if (years) state.years = parseInt(years);
   
@@ -60,7 +47,6 @@ export function deserializeState(searchParams) {
   const rate = searchParams.get('rate');
   if (rate) state.annualRate = parseFloat(rate) / 100;
   
-  // Inflation enabled
   const inflationEnabled = searchParams.get('inflationEnabled');
   if (inflationEnabled) state.inflationEnabled = inflationEnabled === 'true';
   
@@ -68,7 +54,6 @@ export function deserializeState(searchParams) {
   const inflationRate = searchParams.get('inflationRate');
   if (inflationRate) state.inflationRate = parseFloat(inflationRate) / 100;
   
-  // Target amount
   const targetAmount = searchParams.get('targetAmount');
   if (targetAmount) state.targetAmount = parseFloat(targetAmount);
   
@@ -77,8 +62,6 @@ export function deserializeState(searchParams) {
 
 /**
  * Validate deserialized state and check if all values are within valid ranges
- * @param {Partial<InputState>} state
- * @returns {boolean}
  */
 export function isValidState(state) {
   // Check mode
@@ -126,7 +109,6 @@ export function isValidState(state) {
 
 /**
  * Update browser URL with current state (debounced)
- * @param {InputState} inputs
  */
 export function updateURL(inputs) {
   const params = serializeState(inputs);
@@ -138,14 +120,11 @@ export function updateURL(inputs) {
 
 /**
  * Debounced version of updateURL
- * @type {number | null}
  */
 let debounceTimer = null;
 
 /**
  * Update URL after debounce delay
- * @param {InputState} inputs
- * @param {number} delay - Delay in milliseconds
  */
 export function updateURLDebounced(inputs, delay = 1000) {
   if (debounceTimer) clearTimeout(debounceTimer);
@@ -157,7 +136,6 @@ export function updateURLDebounced(inputs, delay = 1000) {
 
 /**
  * Get current URL as shareable text
- * @returns {string}
  */
 export function getShareableURL() {
   return window.location.href;

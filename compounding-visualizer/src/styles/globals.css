@@ -1,5 +1,6 @@
 body {
   background-color: var(--clr-bg-base);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .chart-container {

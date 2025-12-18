@@ -1,14 +1,7 @@
-/**
- * @typedef {import('./calculations.js').YearlyData} YearlyData
- * @typedef {import('./calculations.js').Currency} Currency
- */
-
 import { formatCurrency } from './formatting.js';
 
 /**
  * Get the current value of a CSS custom property
- * @param {string} propertyName - The CSS custom property name (e.g., '--clr-txt-strong')
- * @returns {string} The computed value of the CSS custom property
  */
 function getCSSCustomProperty(propertyName) {
   return getComputedStyle(document.documentElement)
@@ -18,28 +11,23 @@ function getCSSCustomProperty(propertyName) {
 
 /**
  * Get common chart theme colors
- * @returns {Object} Chart color configuration
  */
 export function getChartColors() {
   return {
-    contributions: '#6E2980',
-    interest: '#FACF2E',
-    grid: '#D7BAA7',
+    contributions: getCSSCustomProperty('--clr-primary'),
+    interest: getCSSCustomProperty('--clr-secondary'),
+    grid: getCSSCustomProperty('--clr-stroke-weak'),
     text: getCSSCustomProperty('--clr-txt-strong'),
   };
 }
 
 /**
  * Generate stacked area chart configuration
- * @param {YearlyData[]} yearlyData
- * @param {Currency} currency
- * @param {boolean} showInflationAdjusted
- * @returns {Object} ECharts option object
  */
 export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted = false) {
   const years = yearlyData.map(d => `Year ${d.year}`);
 
-  // Contributions are always shown in nominal terms (what you actually put in)
+  // Contributions always shown in nominal terms (what you actually put in)
   const contributions = yearlyData.map(d => d.contributions);
 
   // Interest is shown in real terms (purchasing power) when inflation is toggled on
@@ -66,17 +54,6 @@ export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted
         const data = yearlyData[yearIndex];
 
         let html = `<strong>Year ${data.year}</strong><br/>`;
-
-        if (showInflationAdjusted) {
-          html += `Total (Real): ${formatCurrency(data.realTotal, currency)}<br/>`;
-          html += `<span style="color:${CHART_COLORS.contributions}">●</span> Contributions: ${formatCurrency(data.contributions, currency)}<br/>`;
-          html += `<span style="color:${CHART_COLORS.interest}">●</span> Interest (Real): ${formatCurrency(data.realInterest, currency)}`;
-          html += `<br/><em style="color:#718096; font-size:12px;">Real = Purchasing power in today's dollars</em>`;
-        } else {
-          html += `Total: ${formatCurrency(data.total, currency)}<br/>`;
-          html += `<span style="color:${CHART_COLORS.contributions}">●</span> Contributions: ${formatCurrency(data.contributions, currency)}<br/>`;
-          html += `<span style="color:${CHART_COLORS.interest}">●</span> Interest: ${formatCurrency(data.interest, currency)}`;
-        }
 
         return html;
       }
@@ -182,10 +159,6 @@ export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted
 
 /**
  * Generate pie chart configuration for final year breakdown
- * @param {YearlyData} finalYearData
- * @param {Currency} currency
- * @param {boolean} showInflationAdjusted
- * @returns {Object} ECharts option object
  */
 export function getPieChartConfig(finalYearData, currency, showInflationAdjusted = false) {
   // Contributions are always nominal (what you actually put in)
@@ -226,8 +199,6 @@ export function getPieChartConfig(finalYearData, currency, showInflationAdjusted
         avoidLabelOverlap: false,
         itemStyle: {
           borderRadius: 2,
-          // borderColor: '#fff',
-          // borderWidth: 2
         },
         label: {
           show: true,
@@ -278,7 +249,7 @@ export function getPieChartConfig(finalYearData, currency, showInflationAdjusted
           }
         ],
         animation: true,
-        animationDuration: 500,
+        animationDuration: 300,
         animationEasing: 'cubicOut'
       }
     ]
