@@ -76,7 +76,7 @@
     />
   {:else}
     <WheelPicker
-      label="I want to save"
+      label="Want to save"
       items={targetAmountItems}
       value={inputs.targetAmount}
       onChange={(val) => calculatorActions.setTargetAmount(val)}

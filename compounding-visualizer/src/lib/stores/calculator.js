@@ -139,6 +139,9 @@ export const calculatorActions = {
   },
   
   resetToDefaults() {
-    inputStore.set(DEFAULT_INPUTS);
+    inputStore.update(currentState => ({
+      ...DEFAULT_INPUTS,
+      mode: currentState.mode
+    }));
   }
 };

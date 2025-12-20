@@ -111,7 +111,7 @@
       {/if}
 
       <p class="need-to-save">
-        You need to save: <strong
+        Need to save: <strong
           >{formatCurrency(
             results.requiredMonthlyContribution,
             inputs.currency
@@ -136,7 +136,7 @@
   .section-results:global(.at-top) {
     border-radius: 0;
   }
-  
+
   .results-text {
     padding-block: var(--space-12px);
     padding-inline: var(--space-16px);
@@ -160,5 +160,22 @@
   .target-sum,
   .need-to-save {
     font-size: var(--fontsize-h6);
+  }
+
+  .need-to-save strong {
+    font-size: var(--fontsize-h5);
+    --shadow-color: var(--clr-secondary);
+    text-shadow: 0 0 3px var(--shadow-color);
+    animation: shadowPulse 5s linear infinite;
+  }
+
+  @keyframes shadowPulse {
+    0%,
+    100% {
+      text-shadow: 0 0 3px var(--shadow-color);
+    }
+    50% {
+      text-shadow: 0 0 6px var(--shadow-color);
+    }
   }
 </style>

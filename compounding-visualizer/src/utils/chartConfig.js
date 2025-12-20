@@ -54,6 +54,9 @@ export function getStackedAreaConfig(yearlyData, currency, showInflationAdjusted
         const data = yearlyData[yearIndex];
 
         let html = `<strong>Year ${data.year}</strong><br/>`;
+        html += `Total: ${formatCurrency(data.total, currency)}<br/>`;
+        html += `<span style="color:${CHART_COLORS.contributions}">●</span> Contributions: ${formatCurrency(data.contributions, currency)}<br/>`;
+        html += `<span style="color:${CHART_COLORS.interest}">●</span> Interest: ${formatCurrency(data.interest, currency)}`;
 
         return html;
       }

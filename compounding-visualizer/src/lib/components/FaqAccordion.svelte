@@ -1,16 +1,15 @@
 <section class="faq-container">
   <details>
-    <summary>What's the best way to save money?</summary>
+    <summary>How do I start?</summary>
     <ol>
-      <li>Do it regularly.</li>
-      <li>
-        Invest in the entire market, not specific businesses. For example, <a
+      <li>Open a brokerage account;</li>
+      <li>Pick a fund that follows the biggest companies in the world. For example, <a
           href="https://www.google.com/finance/quote/VOO:NYSEARCA?hl=en&window=MAX"
           target="_blank"
-          rel="noopener noreferrer">S&P500</a
-        > covers 500 biggest stocks in the US.
-      </li>
-      <li>Low-cost. An S&P500 ETF shouldn't cost more than 0.20%.</li>
+          rel="noopener noreferrer">this one</a>;</li>
+      <li>Buy piece of that fund regularly, good times or bad;</li>
+      <li>Sit and do nothing!</li>
+      
     </ol>
   </details>
   <details>
@@ -23,14 +22,21 @@
     </ul>
   </details>
   <details>
-    <summary>Where can I read more about it?</summary>
+    <summary>Where can I learn more about it?</summary>
     <ul>
+      <li>Do NOT look for advice on Tik Tok. It's 95% trash;</li>
+      <li><a href="https://youtu.be/J_389UPEf68?si=hRI4GnHd90fcMW0C"
+        target="_blank"
+        rel="noopener noreferrer">This guy</a> is a professional and explains well;</li>
+      <li><a href="https://youtu.be/Nv5CiRSCVxA?si=xfMkOu6bBtDdQNuO"
+        target="_blank"
+        rel="noopener noreferrer">This video</a> makes a simple case for total market index funds;</li>
       <li>
         <a
           href="https://www.goodreads.com/book/show/171127.The_Little_Book_of_Common_Sense_Investing"
           target="_blank"
-          rel="noopener noreferrer">This is a classic</a
-        >
+          rel="noopener noreferrer">This book</a
+        > is a classic.
       </li>
     </ul>
   </details>
@@ -89,6 +95,7 @@
   ul li {
     list-style-type: "👉";
     padding-inline-start: var(--space-4px);
+    line-height: 1.75;
   }
 
   a {
