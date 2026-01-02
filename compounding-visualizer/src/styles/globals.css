@@ -21,7 +21,7 @@ body {
   padding-inline: var(--space-8px);
   border: 0.5px solid var(--clr-stroke-weak);
   border-radius: var(--radius-4px);
-  background-color: var(--clr-bg-raised);
+  background-color: var(--clr-bg-overlay);
   transition: var(--transition-hover);
   box-shadow: var(--shadow-elevation-4);
   @media (hover: hover) {

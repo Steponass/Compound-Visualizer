@@ -165,17 +165,17 @@
   .need-to-save strong {
     font-size: var(--fontsize-h5);
     --shadow-color: var(--clr-secondary);
-    text-shadow: 0 0 3px var(--shadow-color);
+    text-shadow: 0 0 0.5px var(--shadow-color);
     animation: shadowPulse 5s linear infinite;
   }
 
   @keyframes shadowPulse {
     0%,
     100% {
-      text-shadow: 0 0 3px var(--shadow-color);
+      text-shadow: 0 0 0.5px var(--shadow-color);
     }
     50% {
-      text-shadow: 0 0 6px var(--shadow-color);
+      text-shadow: 0 0 2px var(--shadow-color);
     }
   }
 </style>

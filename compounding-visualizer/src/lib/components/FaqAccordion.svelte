@@ -13,18 +13,9 @@
     </ol>
   </details>
   <details>
-    <summary>Should I get a financial advisor?</summary>
-    <ul>
-      <li>
-        Plan to keep it simple? Don't. Unless it's a relative who will help you
-        for free.
-      </li>
-    </ul>
-  </details>
-  <details>
     <summary>Where can I learn more about it?</summary>
     <ul>
-      <li>Do NOT look for advice on Tik Tok. It's 95% trash;</li>
+      <li>Do NOT look for advice on Tik Tok. It's 95% garbage;</li>
       <li><a href="https://youtu.be/J_389UPEf68?si=hRI4GnHd90fcMW0C"
         target="_blank"
         rel="noopener noreferrer">This guy</a> is a professional and explains well;</li>
@@ -90,12 +81,13 @@
 
   ol li {
     padding-inline-start: var(--space-8px);
+    padding-block-start: var(--space-8px);
   }
 
   ul li {
     list-style-type: "👉";
     padding-inline-start: var(--space-4px);
-    line-height: 1.75;
+    padding-block-start: var(--space-8px);
   }
 
   a {

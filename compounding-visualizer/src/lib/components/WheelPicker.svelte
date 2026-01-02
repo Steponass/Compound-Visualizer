@@ -319,7 +319,6 @@
     border: 1px solid var(--clr-stroke-weak);
     border-radius: var(--radius-8px);
     box-shadow: var(--shadow-elevation-1);
-    touch-action: pan-x;
     user-select: none;
     max-width: 230px;
     @container (max-width: 400px) {
@@ -360,7 +359,6 @@
     scrollbar-width: none;
     -ms-overflow-style: none;
     position: relative;
-    touch-action: pan-x;
     /* Add padding to center first and last items */
     padding-inline: calc((100% - 120px) / 2);
     @media (pointer: coarse) {
