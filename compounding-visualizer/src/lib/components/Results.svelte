@@ -131,6 +131,9 @@
     transition: border-radius 0.2s;
     min-height: 400px;
     box-shadow: var(--shadow-elevation-1);
+    @media (min-width: 768px) {
+      margin-inline: var(--space-12px);
+    }
   }
 
   .section-results:global(.at-top) {

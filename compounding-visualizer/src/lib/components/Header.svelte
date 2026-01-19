@@ -3,7 +3,7 @@
 
 </script>
 <header>
-    <h1>Compound Growth Calculator</h1>
+    <h1>Compound Interest Calculator</h1>
   <ThemeToggle/>
 </header>
 
