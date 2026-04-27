@@ -24,7 +24,8 @@
      * Disable this if you'd like to use dynamic types.
      */
     "checkJs": true,
-        "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
       "@lib/*": ["src/lib/*"],

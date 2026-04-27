@@ -25,6 +25,9 @@ export function formatCurrency(amount, currency = 'EUR') {
  * Format percentage
  */
 export function formatPercentage(decimal, decimals = 1) {
+  if (decimal == null || isNaN(decimal)) {
+    return 'none';
+  }
   return `${(decimal * 100).toFixed(decimals)}%`;
 }
 
